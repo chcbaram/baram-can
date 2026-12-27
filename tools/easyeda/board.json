@@ -9,5 +9,6 @@
  "size": [80, 45],
  "layers": 4,
  "corner": 3,
- "hole": {"inset": 3, "d": 3.2, "pad": 5.1, "keep": 3.1}
+ "hole": {"inset": 3, "d": 3.2, "pad": 5.1, "keep": 3.1},
+ "cost_ok": ["LFE5U"]
 }
