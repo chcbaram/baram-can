@@ -43,10 +43,12 @@ EasyEDA Pro 공식 MCP(`easyeda-pro`)로 회로도와 PCB 를 그리고, 이 컴
 1. `route/export.js` → `build/route_board.json`.
 2. `route/plan.py` 를 쓰고 `python3 route/plan.py; python3 route/check.py build/manual.json` 으로 손배선만 검사(끊긴 넷은 정상).
 3. `clang++ -O3 -march=native -std=c++17 route/nr.cpp -o build/nr`
-4. `route/run.py 8 25`(씨앗 수, 초) → `route/tidy.py`(45도, 핀 폭) → `route/pour.py 4`(스티칭과 구역 비아, 적용 스크립트) → `route/check.py build/routes_final.json`.
+4. `route/run.py 8 25`(씨앗 수, 초) → `route/tidy.py`(45도, 핀 폭) → `route/smooth.py` 2~3번(곧게 펴기) → `route/pour.py 4`(스티칭과 구역 비아, 적용 스크립트) → `route/check.py build/routes_final.json`.
 5. `build/route_dry.js` → `build/route_apply.js` → `build/route_pour.js` → `pcb/drc.js`.
 6. 다시 `route/export.js` → `route/readback.py` → `route/check.py build/routes_board.json` → `route/poured.py <폴더>` → `route/power.py`.
 
+- **BGA 보드**는 `route/run.py 12 200 6 45`(씨앗 수, 초, 개선 차례, 개선 초). 이어서 줄이기만 할 때는 `run.py improve 6 45`, 풀린 결과를 다시 쓸 때는 `run.py use <결과.json>`.
+- 커넥터의 도금 없는 구멍은 `route/pegs.py` 가 PCB 파일에서 읽는다. EasyEDA 는 이 구멍을 패드로 내보내지 않는다.
 - 크게 보기: `python3 route/view.py <배선.json> <그림.png> x0 y0 x1 y1 [배율] [층]`.
 - 층 그림: `python3 route/layers.py <폴더>` → `docs/images/layers.png`.
 - **사용자가 선을 고쳤으면** 6번을 하고 `python3 route/adopt.py` 로 그 상태를 기준으로 삼는다. 그 뒤에는 `run.py` 로 새로 만들지 않는다. 선만 조금 고칠 때는 `route/pour.py 4 keep`.

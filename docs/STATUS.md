@@ -1,9 +1,10 @@
 # 진행 상태
 
-2026-12-27 기준. 회로도 6쪽을 그리고 PCB 로 가져와 배치와 실크까지 했다. **다음은 배선(ECP5 - SDRAM 부터).**
+2026-12-27 기준. 회로도, 배치, 실크, 배선까지 했다(4층으로 모두 풀림, DRC 0). **다음은 생산 파일.**
 
 ![윗면](images/placement-top.png)
 ![아랫면](images/placement-bottom.png)
+![층별 동박](images/layers.png)
 
 회로도: [POWER](images/sch-power.png), [MCU](images/sch-mcu.png), [FPGA](images/sch-fpga.png), [SDRAM](images/sch-sdram.png), [CAN](images/sch-can.png), [IO](images/sch-io.png)
 
@@ -14,17 +15,19 @@
 - [x] 부품 선정과 재고 (조립 159개, 44종. CN5 와 CN7 은 패드만. 모두 JLCPCB 재고 있음. 가장 적은 것은 HPM5361ICB1 112개)
 - [x] 핀맵 검토 (`docs/pinmap/`, 초안과 다른 점은 `changes.md`)
 - [x] 회로도: `run.py` 오류 0 모양 0, 설계 표 157 넷 일치, EasyEDA 넷리스트와 데이터시트 표(`expect.py`) 일치, 회로도 DRC 0
-- [x] 배치와 실크: `place.py` 문제 0, `jlc_spacing.py` 기준 미만 0, PCB DRC 는 미연결만(배선 전)
+- [x] 배치와 실크: `place.py` 문제 0, `jlc_spacing.py` 기준 미만 0, PCB DRC 0
 - [x] 물리 적층 4층 JLC04161H-7628 (`pcb/stackup.py`)
 - [x] ECP5 전원 순서 확인, TRIG_OUT 풀다운과 R107 반영(`changes.md`)
 - [x] GitHub 공개 저장소 https://github.com/chcbaram/baram-can
-- [ ] 배선 <- 여기
-- [ ] 생산 파일
+- [x] 배선: 157 넷 모두 연결, 간격 위반 0, PCB DRC 0, L2 GND 한 장, 전원마다 L3 영역 한 조각. 보드에서 다시 읽어 확인함. 선 2,250개, 비아 672개. 비아와 선에 흐르는 전류는 모두 한도의 60 % 아래(가정한 전류)
+- [x] 배선을 사용자가 검토: USB, 확장 IO, 1.1 V 지적을 반영함
+- [ ] 생산 파일 <- 여기
 
 ## 이어서 할 때
 
 - 부품과 연결의 기준은 `tools/easyeda/design.py` 와 `docs/pinmap/*.csv`. 회로도를 고치면 `run.py -q` → `check_design.py` → `build/<PAGE>.js` → `nets.js` → `check_netlist.py` → `erc.js`.
 - 배치의 기준은 `tools/easyeda/pcb/layout.py`. `python3 pcb/place.py`(문제 0) → `build/pcb_apply.js`.
+- 배선의 기준은 `tools/easyeda/route/plan.py`(손배선, 전원 영역)와 `build/routes.json`. 순서는 `tools/easyeda/README.md`. **사용자가 선을 고친 뒤에는 `adopt.py` 를 먼저 하고 `run.py` 를 다시 돌리지 않는다.**
 - 회로도에서 다시 가져온 뒤에는 `pcb/no3d.js` 를 실행한다(조립하지 않는 CN5, CN7 의 3D 모델을 뗀다).
 - 새 부품을 그리면 `setup/geo_text.js` → `python3 style.py merge` (번호와 값 글자의 겹침 검사에 쓴다).
 
@@ -38,10 +41,15 @@
 - `draw.tpl.js`: 이미 있는 부품의 BOM 표시도 맞춘다. `design.py`: 조립하지 않는 부품은 `bom.csv` 에서 뺀다
 - `nets.js`, `erc.js`: 회로도를 먼저 연다. `check_netlist.py`: 이름 없는 넷은 핀으로 찾는다
 - `design.py` + `check_design.py`, `pcb/preview.py`: 회로도 전에 배치를 보는 방법
+- `route/nr.cpp`, `route/run.py`, `route/planlib.py`: 0.8 mm BGA(비아 0.2/0.4, 공 사이 격자선, 동그란 공), 풀린 뒤 돌아가는 선 줄이기, 이어서 풀기
+- `route/pegs.py`: 커넥터의 도금 없는 구멍을 PCB 파일에서 찾는다. `check.py`, `run.py`, `pour.py`, `smooth.py` 가 피한다
+- 아래 네 가지는 2026-12-27 에 킷에도 넣었다: `route/loops.py`(갈라졌다 다시 붙는 선, 스치기만 하는 같은 넷, 보호 소자를 거치지 않는 길. `check.py` 가 부른다), `poured.py`(L3 영역에 걸치기만 한 비아), `power.py`(비아·선·면에 흐르는 전류), `route/audit.py`(모양 점검 목록)
+- `route/smooth.py`: 간격을 지키면서 선을 곧게 편다(꺾임 1,851 → 1,317)
+- `route/pour.py`: 아랫면에 떠 있는 조각에도 GND 비아. `route/check.py`, `route/tidy.py`: 비아와 선 사이 간격을 따로. `pcb/rules.js`: 비아-선 0.13, 비아 지름 0.4
 
 ## 아직 확인하지 않은 것
 
-- 배선. ECP5 와 SDRAM 사이가 4층에서 풀리는지 먼저 본다. 막히면 6층
+- 배선은 계산과 DRC 로만 확인했다. SDRAM 신호의 모양과 최대 속도는 첫 보드에서 잰다
 - HPM5361 이 쓰는 전류, 3.3 V 와 1.1 V 의 실제 부하
 - ME6211 이 켜지는 첫 순간의 2.5 V 기울기(데이터시트에 없음). 첫 보드에서 오실로스코프로 3.3 V, 2.5 V, 1.1 V 를 함께 잰다
 - 3.3 V 벅의 안정도. 3.3 V 에 달린 커패시터 합이 76 uF 인데 TPS62826 표에서 확인된 조합은 47 uF 까지다

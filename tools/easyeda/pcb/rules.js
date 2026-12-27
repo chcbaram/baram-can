@@ -10,10 +10,12 @@ const set=(a,b,v)=>{const i=ix(a),j=ix(b);if(i<0||j<0)throw new Error(a+'/'+b);T
 sp.row.slice(0,-1).forEach(n=>set('Hole',n,0.2));
 // 관통 패드: JLCPCB 는 패드 구멍에서 배선까지 최소 0.28(권장 0.35). 패드 테두리에 0.2 를 더해 지킨다
 ['Track','Via','Fill Region/Teardrop','Copper/Plane Zone'].forEach(n=>set('TH Pad',n,0.2));
-set('Via','Copper/Plane Zone',0.2);   // 비아 둘레 구멍을 줄여 GND·전원 면이 덜 끊기게
+set('Via','Copper/Plane Zone',0.15);   // 비아 둘레 구멍을 줄여 GND·전원 면이 덜 끊기게
+// BGA(0.8 mm)에서 공 사이 비아(0.2/0.4) 둘 사이로 0.127 선이 하나 지나간다. 간격 0.136. JLCPCB 는 비아 구멍에서 선까지 0.2 이상(여기는 0.236)
+set('Via','Track',0.13);
 c.Spacing['Other Spacing'].otherClearance.form.hole2Hole=0.45;
-Object.assign(ph['Via Size'].viaSize.form,{viaOuterdiameterMin:0.45,viaInnerdiameterMin:0.2,viaOuterdiameterDefault:0.6,viaInnerdiameterDefault:0.3});
+Object.assign(ph['Via Size'].viaSize.form,{viaOuterdiameterMin:0.4,viaInnerdiameterMin:0.2,viaOuterdiameterDefault:0.6,viaInnerdiameterDefault:0.3});
 try{o.write=await eda.pcb_Drc.overwriteCurrentRuleConfiguration(c)}catch(e){o.write='ERR '+(e.message||e)}
 await S(1000);const d=(await eda.pcb_Drc.getCurrentRuleConfiguration()).config;
-o.after={layers:await eda.pcb_Layer.getTheNumberOfCopperLayers(),track:d.Physics.Track.copperThickness1oz.form.data['1'],via:d.Physics['Via Size'].viaSize.form};
+o.after={vt:d.Spacing['Safe Spacing'].copperThickness1oz.tables['1'].content[Math.max(ix('Via'),ix('Track'))][Math.min(ix('Via'),ix('Track'))],layers:await eda.pcb_Layer.getTheNumberOfCopperLayers(),track:d.Physics.Track.copperThickness1oz.form.data['1'],via:d.Physics['Via Size'].viaSize.form};
 o.save=await eda.pcb_Document.save();return o;

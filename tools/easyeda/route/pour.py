@@ -23,6 +23,7 @@ def free(x,y,out,r=.225,h=.1,wide=False):
             if math.hypot(x-p.x,y-p.y)<3.6: return False
             continue
         if C.padd(p,(x,y),(x,y))-r<.2: return False
+        if p.hole and math.hypot(p.x-x,p.y-y)-p.hole/2-h<.6: return False   # 커넥터 고정 핀은 구멍이 길쭉해서 조금 더 띄운다
     for v in R['vias']+out:
         if math.hypot(v[1]-x,v[2]-y)<(1.4 if v[0]=='GND' else .45+h+v[3]/2+.03): return False
     for a,b,q in plan.PEGS:
@@ -78,6 +79,24 @@ while True:
     q=best((lab>0)&(room>.25)&(abs(GX)<W2-1.5)&(abs(GY)<H2-1.5),2.8)
     if not q: break
     add.append(['GND',*q,.2,.45]); mark(*q)
+# 아랫면에서 선에 둘러싸여 떠 버리는 조각에도 비아를 넣는다
+if rt.K.NL==4:
+    block[:]=False
+    for s in R['segs']:
+        if s[1]!=2 or s[0]=='GND': continue
+        x0,x1=sorted((s[2],s[4])); y0,y1=sorted((s[3],s[5])); m=CL+s[6]/2; w=near(x0,y0,x1,y1,m); a,b=GX[w],GY[w]; dx,dy=s[4]-s[2],s[5]-s[3]; L=dx*dx+dy*dy or 1; k=np.clip(((a-s[2])*dx+(b-s[3])*dy)/L,0,1); block[w]|=np.hypot(a-s[2]-k*dx,b-s[3]-k*dy)<m
+    for p in P:
+        if 2 not in p.L or p.net=='GND': continue
+        w=near(p.x-p.hw,p.y-p.hh,p.x+p.hw,p.y+p.hh,CL); block[w]|=np.hypot(np.maximum(0,abs(GX[w]-p.x)-p.hw),np.maximum(0,abs(GY[w]-p.y)-p.hh))<CL
+    for v in R['vias']:
+        if v[0]!='GND': m=.2+v[4]/2; w=near(v[1],v[2],v[1],v[2],m); block[w]|=np.hypot(GX[w]-v[1],GY[w]-v[2])<m
+    lab,n=ni.label(ni.binary_opening(~block,iterations=1)); size=ni.sum(np.ones_like(lab),lab,range(1,n+1))*Q*Q; has=set(); D[:]=99.; room=ni.distance_transform_edt(~block)*Q
+    for x,y in [(v[1],v[2]) for v in R['vias']+out+add if v[0]=='GND']: mark(x,y)
+    for i in range(1,n+1):
+        if size[i-1]<.4 or i in has: continue
+        q=best((lab==i)&(room>.1),0)
+        if q: add.append(['GND',*q,.2,.45]); mark(*q); print('아랫면 조각 비아',q)
+        else: w=lab==i; fail.append((round(float(size[i-1]),2),round(float(GX[w].mean()),1),round(float(GY[w].mean()),1),'아랫면'))
 out+=add; print('빈 구역 비아',len(add),'비아를 넣지 못한 구역(넓이, 자리)',fail)
 R['vias']+=out; json.dump(R,open(rt.B+'routes_final.json','w')); print('스티칭 비아',len(out))
 m=.0254; new=dict(segs=[[s[0],s[1],rt.UX(s[2]),rt.UY(s[3]),rt.UX(s[4]),rt.UY(s[5]),round(s[6]/m,3)] for s in R['segs']],vias=[[v[0],'v',rt.UX(v[1]),rt.UY(v[2]),round(v[4]/m,3),round(v[3]/m,3)] for v in R['vias']])

@@ -26,7 +26,7 @@ for c,L in G.items():
         for j in L:
             if i<j and O[i][0]!=O[j][0] and O[i][1]&O[j][1] and (i,j) not in seen:
                 seen.add((i,j)); a,b=O[i],O[j]; d=ss(a[2],a[3],b[2],b[3])-a[4]-b[4]
-                if d<(TT if a[5]==b[5]=='선' else PT)-1e-3: bad.append((round(d,3),a[5],a[0],b[5],b[0],[round(v,2) for v in a[2]],[round(v,2) for v in b[2]]))
+                if d<(TT if a[5]==b[5]=='선' else PT if a[5]==b[5] else min(PT,plan.TV))-1e-3: bad.append((round(d,3),a[5],a[0],b[5],b[0],[round(v,2) for v in a[2]],[round(v,2) for v in b[2]]))
 con=collections.defaultdict(list)
 for p in P:
     if p.ref=='MH':
@@ -47,7 +47,7 @@ for p in P:
 for x,y,r in plan.PEGS:
     for o in O:
         d=sd((x,y),o[2],o[3])-o[4]-r
-        if d<.2-1e-3: bad.append((round(d,3),'고정 핀 구멍',o[0]))
+        if d<(.3 if o[5]=='선' else .2)-1e-3: bad.append((round(d,3),'고정 핀 구멍',o[0]))
 HO=[(v[1],v[2],v[3]/2,.2) for v in vias]+[(p.x,p.y,p.hole/2,.45) for p in P if p.hole and p.ref!='MH']+[(x,y,r,.2) for x,y,r in plan.PEGS]
 for i,a in enumerate(HO):
     for b in HO[:i]:
@@ -87,6 +87,7 @@ for i,o in enumerate(O):
     if o[5]=='비아' and (o[0]=='GND' or o[0] in Z and inP(*o[2],Z[o[0]])): par[F(i)]=F('Z'+o[0])
 for p in P:
     if p.net=='GND' and p.hole: par[F((p.name,id(p)))]=F('ZGND')
+    if p.net in Z and p.hole and inP(p.x,p.y,Z[p.net]): par[F((p.name,id(p)))]=F('Z'+p.net)   # 관통 패드는 L3 면에 바로 붙는다
 opens=[]
 byp=collections.defaultdict(list)
 for p in P:
@@ -100,7 +101,8 @@ off=[]; ent=0
 for n,L in con.items():
     for p,i in L:
         o=O[i]
-        if o[5]!='선': continue
+        if p.name in plan.THERMAL: continue   # 바닥 패드는 넓은 면이라 중심을 따지지 않는다
+        if o[5]!='선' or o[4]>=.45 and min(p.hw,p.hh)>.55: continue   # 큰 패드에 붙는 전원 굵은 선(0.9 이상)은 면처럼 쓰는 것이라 뺀다
         a,b=o[2],o[3]; ins=lambda q:abs(q[0]-p.x)<p.hw-1e-6 and abs(q[1]-p.y)<p.hh-1e-6
         if ins(a)==ins(b): continue
         ent+=1; dx,dy=b[0]-a[0],b[1]-a[1]
@@ -167,4 +169,8 @@ if __name__=='__main__':
     print('패드 몸통을 벗어난 방열 비아',len(epv)); [print('  ',*b) for b in sorted(epv)]
     print('짧은 직각 계단',len(step),'직각 모서리',len(rc)); [print('  ',*b) for b in sorted(step)]
     print('회로도와 넷이 다른 핀',len(netbad)); [print('  ',*b) for b in sorted(set(netbad))[:40]]
+    import loops
+    PP=[p for p in P if p.ref!='MH']; w=loops.power(); q=[(n,i[0]) if i else (n,) for n,*i in loops.find(R,PP) if n not in w]; print('갈라졌다 다시 붙는 신호선',len(q)); [print('  ',b[0]) for b in q]
+    q=loops.graze(R,PP); print('이어지지 않고 스치기만 하는 같은 넷',len(q)); [print('  ',*b) for b in q[:40]]
+    q=[g for g in plan.GUARD if loops.bypass(segs,vias,PP,*g)]; print('보호 소자를 거치지 않는 길',len(q),'/',len(plan.GUARD)); [print('  ',b[0]) for b in q]
     for f in plan.CHECKS: q=f(R['segs'],R['vias'],P); print('보드 전용',f.__name__,len(q)); [print('  ',*b) for b in q[:40]]

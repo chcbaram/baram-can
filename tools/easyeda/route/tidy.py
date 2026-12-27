@@ -26,7 +26,7 @@ def clear(n,l,a,b,w,g=.152):
     for s in segs:
         if s[0]!=n and s[1]==l and C.ss(a,b,(s[2],s[3]),(s[4],s[5]))-w/2-s[6]/2<g: return False
     for v in vias:
-        if v[0]!=n and C.sd((v[1],v[2]),a,b)-w/2-v[4]/2<.152: return False
+        if v[0]!=n and C.sd((v[1],v[2]),a,b)-w/2-v[4]/2<min(.152,plan.TV): return False
     for p in P:
         if p.net!=n and l in p.L and C.padd(p,a,b)-w/2<(.2 if p.hole else .154): return False
     return True

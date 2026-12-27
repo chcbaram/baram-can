@@ -2,9 +2,9 @@
 
 USB 로 연결하는 2채널 CAN-FD 분석기 보드입니다. MCU 가 CAN 통신을 맡고, FPGA 가 같은 신호를 5 ns 단위로 함께 재도록 설계했습니다. 어떤 프레임이 왔는지뿐 아니라 **그 신호가 얼마나 건강했는지**까지 보는 것이 목표입니다.
 
-<img src="docs/images/placement-3d.png" width="760" alt="BARAM-CAN R1.0 배치 3D 모습. 왼쪽 USB-C, 가운데 HPM5361 과 SDRAM 과 ECP5, 오른쪽 CAN 단자 두 개, 위쪽 JTAG 과 확장 IO">
+<img src="docs/images/placement-3d.png" width="760" alt="BARAM-CAN R1.0 3D 모습. 왼쪽 USB-C, 가운데 HPM5361 과 SDRAM 과 ECP5, 오른쪽 CAN 단자 두 개, 위쪽 JTAG 과 확장 IO">
 
-> **현재 상태:** 회로도와 부품 배치까지 끝났고 **배선은 아직 하지 않았습니다.** 생산 파일이 없으므로 지금은 만들 수 없습니다. FPGA 회로와 MCU 펌웨어도 아직 없습니다. 아래 성능은 데이터시트와 계산으로 정한 목표이며 측정한 값이 아닙니다.
+> **현재 상태:** 회로도, 부품 배치, 배선까지 끝났습니다. **아직 만들어 보지 않았고 생산 파일도 없습니다.** FPGA 회로와 MCU 펌웨어도 아직 없습니다. 아래 성능은 데이터시트와 계산으로 정한 목표이며 측정한 값이 아닙니다.
 
 ## 프로젝트 개요
 
@@ -96,6 +96,8 @@ MCU JTAG 은 [BARAM-HPM-JTAG](https://github.com/chcbaram/baram-hpm-jtag) 의 CN
 | 윗면 | 아랫면 |
 |---|---|
 | <img src="docs/images/placement-top.png" width="430" alt="BARAM-CAN R1.0 윗면"> | <img src="docs/images/placement-bottom.png" width="430" alt="BARAM-CAN R1.0 아랫면. 커넥터 핀 이름표"> |
+
+<a href="docs/images/layers.png"><img src="docs/images/layers.png" width="880" alt="층별 동박. L1 부품과 신호, L2 GND, L3 전원 영역, L4 신호와 GND"></a>
 
 회로도: [전원](docs/images/sch-power.png), [MCU](docs/images/sch-mcu.png), [FPGA](docs/images/sch-fpga.png), [SDRAM](docs/images/sch-sdram.png), [CAN](docs/images/sch-can.png), [확장 IO](docs/images/sch-io.png)
 
