@@ -50,34 +50,38 @@
 <text x="142.5" y="639" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#555">LED</text>
 <path d="M327 624L247 624" stroke="#666" stroke-width="1.8" fill="none" marker-end="url(#g)"/>
 <text x="342" y="629" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="start" fill="#fff">PA09</text>
-<path d="M543 214L697 214" stroke="#2f6fd6" stroke-width="1.8" fill="none" marker-end="url(#d)"/>
-<text x="620" y="207" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#444">CAN1_TX_MCU</text>
-<text x="528" y="219" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="end" fill="#fff">PB00</text>
-<text x="712" y="219" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="start" fill="#fff">H2</text>
-<path d="M543 284L697 284" stroke="#2f6fd6" stroke-width="1.8" fill="none" marker-end="url(#d)"/>
-<text x="620" y="277" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#444">CAN2_TX_MCU</text>
-<text x="528" y="289" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="end" fill="#fff">PB08</text>
-<text x="712" y="289" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="start" fill="#fff">P3</text>
-<path d="M543 354L697 354" stroke="#2f6fd6" stroke-width="1.8" fill="none" marker-start="url(#d)" marker-end="url(#d)"/>
-<text x="620" y="347" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#444">데이터 링크 · 4선</text>
-<text x="528" y="359" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="end" fill="#fff">SPI2</text>
-<text x="712" y="359" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="start" fill="#fff">P1 P2 N1 M3</text>
-<path d="M697 424L543 424" stroke="#666" stroke-width="1.8" fill="none" marker-end="url(#g)"/>
-<text x="620" y="417" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#444">IRQ</text>
-<text x="528" y="429" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="end" fill="#fff">PB02</text>
-<text x="712" y="429" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="start" fill="#fff">J2</text>
-<path d="M543 494L697 494" stroke="#666" stroke-width="1.8" fill="none" marker-end="url(#g)"/>
-<text x="620" y="487" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#444">SYNC</text>
-<text x="528" y="499" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="end" fill="#fff">PB03</text>
-<text x="712" y="499" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="start" fill="#fff">K1</text>
-<path d="M543 564L697 564" stroke="#2f6fd6" stroke-width="1.8" fill="none" marker-start="url(#d)" marker-end="url(#d)"/>
-<text x="620" y="557" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#444">회로 올리기 · JTAG</text>
-<text x="528" y="569" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="end" fill="#fff">SPI3</text>
-<text x="712" y="569" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="start" fill="#fff">JTAG</text>
-<path d="M543 634L697 634" stroke="#666" stroke-width="1.8" fill="none" marker-start="url(#g)" marker-end="url(#g)"/>
-<text x="620" y="627" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#444">PROGRAMN · DONE</text>
-<text x="528" y="639" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="end" fill="#fff">PA10 · PA12</text>
-<text x="712" y="639" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="start" fill="#fff">R9 · P9</text>
+<path d="M543 208L697 208" stroke="#2f6fd6" stroke-width="1.8" fill="none" marker-end="url(#d)"/>
+<text x="620" y="201" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#444">CAN1_TX_MCU</text>
+<text x="528" y="213" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="end" fill="#fff">PB00</text>
+<text x="712" y="213" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="start" fill="#fff">H2</text>
+<path d="M543 271L697 271" stroke="#2f6fd6" stroke-width="1.8" fill="none" marker-end="url(#d)"/>
+<text x="620" y="264" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#444">CAN2_TX_MCU</text>
+<text x="528" y="276" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="end" fill="#fff">PB08</text>
+<text x="712" y="276" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="start" fill="#fff">P3</text>
+<path d="M543 334L697 334" stroke="#2f6fd6" stroke-width="1.8" fill="none" marker-start="url(#d)" marker-end="url(#d)"/>
+<text x="620" y="327" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#444">데이터 링크 · 4선</text>
+<text x="528" y="339" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="end" fill="#fff">SPI2</text>
+<text x="712" y="339" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="start" fill="#fff">P1 P2 N1 M3</text>
+<path d="M697 397L543 397" stroke="#666" stroke-width="1.8" fill="none" marker-end="url(#g)"/>
+<text x="620" y="390" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#444">IRQ</text>
+<text x="528" y="402" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="end" fill="#fff">PB02</text>
+<text x="712" y="402" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="start" fill="#fff">J2</text>
+<path d="M543 460L697 460" stroke="#666" stroke-width="1.8" fill="none" marker-end="url(#g)"/>
+<text x="620" y="453" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#444">SYNC</text>
+<text x="528" y="465" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="end" fill="#fff">PB03</text>
+<text x="712" y="465" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="start" fill="#fff">K1</text>
+<path d="M543 523L697 523" stroke="#2f6fd6" stroke-width="1.8" fill="none" marker-start="url(#d)" marker-end="url(#d)"/>
+<text x="620" y="516" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#444">제어 UART · 2선</text>
+<text x="528" y="528" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="end" fill="#fff">UART3</text>
+<text x="712" y="528" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="start" fill="#fff">K16 N16</text>
+<path d="M543 586L697 586" stroke="#2f6fd6" stroke-width="1.8" fill="none" marker-start="url(#d)" marker-end="url(#d)"/>
+<text x="620" y="579" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#444">회로 올리기 · JTAG</text>
+<text x="528" y="591" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="end" fill="#fff">SPI3</text>
+<text x="712" y="591" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="start" fill="#fff">JTAG</text>
+<path d="M543 649L697 649" stroke="#666" stroke-width="1.8" fill="none" marker-start="url(#g)" marker-end="url(#g)"/>
+<text x="620" y="642" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#444">PROGRAMN · DONE</text>
+<text x="528" y="654" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="end" fill="#fff">PA10 · PA12</text>
+<text x="712" y="654" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="start" fill="#fff">R9 · P9</text>
 <rect x="1000" y="164" width="165" height="72" rx="8" fill="#f3fbf6" stroke="#2e9e5b" stroke-width="1.8"/>
 <text x="1082.5" y="187" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#222">TCAN1044V (U1)</text>
 <text x="1082.5" y="206" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#555">CAN 트랜시버</text>

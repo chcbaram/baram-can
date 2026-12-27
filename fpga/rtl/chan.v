@@ -5,7 +5,7 @@ module chan(input clk, input c2, input rst, input rx_pin, input tx_mcu, output t
   output [7:0] byte_v, output [5:0] byte_i, output [11:0] mmin, output [9:0] mbit, output [3:0] err_at, output reg inj);
 reg r0,r1,r2; always @(posedge clk) begin r0<=rx_pin; r1<=r0; r2<=r1; end assign rxs=r1; assign edg=r1^r2;
 wire bs,nd; wire [9:0] nb;
-can_dec d(.clk(clk),.c2(c2),.rst(rst),.rx(r1),.nlen(nlen),.nsp(nsp),.dlen(dlen),.dsp(dsp),.ev_id(ev_id),.ev_byte(ev_byte),.ev_ok(ev_ok),.ev_err(ev_err),.id(id),.ide(ide),.fdf(fdf),.brs(brs),.rtr(rtr),.acked(acked),.dlc(dlc),.byte_v(byte_v),.byte_i(byte_i),.mmin(mmin),.mbit(mbit),.err_at(err_at),.bit_start(bs),.nx_bit(nb),.nx_data(nd));
+can_dec d(.clk(clk),.c2(c2),.rst(rst),.rxi(r1),.nlen(nlen),.nsp(nsp),.dlen(dlen),.dsp(dsp),.ev_id(ev_id),.ev_byte(ev_byte),.ev_ok(ev_ok),.ev_err(ev_err),.id(id),.ide(ide),.fdf(fdf),.brs(brs),.rtr(rtr),.acked(acked),.dlc(dlc),.byte_v(byte_v),.byte_i(byte_i),.mmin(mmin),.mbit(mbit),.err_at(err_at),.bit_start(bs),.nx_bit(nb),.nx_data(nd));
 // 규칙 97비트: 켬, 트리거, 끼어들기, 29비트 ID 인가, ID(29), 마스크(29), 볼 바이트 번호(6), 값(8), 마스크(8), 끼어들 데이터 비트 번호(9), 비트 수(4)
 // ID 와 데이터가 맞으면 트리거, ID 가 맞으면 정한 비트부터 0 을 낸다
 reg [3:0] hit,pend,tr; reg idq,e2,by1,by2,byq,clr; genvar i; wire [3:0] il[0:3];

@@ -4,7 +4,7 @@
 // 두 시계는 같은 PLL 에서 나와 에지가 맞아 있어야 한다. 가장 빠른 8 Mbps 도 한 비트가 c2 로 12박자라 여유가 있다.
 // nlen, nsp: 느린 구간의 비트 길이와 읽는 자리(5 ns 단위). dlen, dsp: 빠른 구간
 module can_dec(
-  input clk, input c2, input rst, input rx,              // rx 는 clk 에 맞춘 값
+  input clk, input c2, input rst, input rxi,              // rx 는 clk 에 맞춘 값
   input [11:0] nlen, nsp, dlen, dsp,
   output reg ev_id, ev_byte, ev_ok, ev_err,              // c2 한 박자. ID 를 다 읽음 / 데이터 한 바이트 / 정상 끝 / 오류
   output reg [28:0] id, output reg ide, fdf, brs, rtr, acked, output reg [3:0] dlc,
@@ -18,19 +18,19 @@ localparam WAIT=0,IDLE=1,IDA=2,R1=3,IDE=4,IDB=5,R2=6,FDF=7,R0=8,BRS=9,ESI=10,DLC
 // ---- 앞부분
 reg rxd,lastb,synced,fast,samp,wrap,tog,b0,f1; reg [11:0] bc,lenm,spr,dsp1,nsp1,since,mv0;
 reg idle,waitst,pre_fast,pre_slow,f0;                    // 뒷부분이 알려 주는 상태
-wire fall=rxd&~rx, edg=rxd^rx, lb=samp?rxd:lastb;
+reg rx,fall,edg,rl; reg [11:0] rv; wire lb=samp?rxd:lastb;   // fall, edg 는 rxd 와 rx 의 비교를 한 박자 미리 해 둔 것
 wire sync=(fall&lb&(~synced|samp|idle))|(waitst&edg);    // 1->0 에서 비트의 시작을 다시 맞춘다(한 비트에 한 번)
 wire gof=samp&pre_fast&rxd, gos=samp&pre_slow;           // BRS 에서 빠르게, CRC 구분에서 느리게
 assign bit_start=sync|wrap;
 always @(posedge clk) begin
-  rxd<=rx; dsp1<=dsp+2; nsp1<=nsp+2; lenm<=fast?dlen-2:nlen-2; spr<=fast?dsp:nsp;
-  samp<=bc==spr&&!sync&&!gof&&!gos; wrap<=bc==lenm&&!sync&&!gof&&!gos;
+  rx<=rxi; fall<=rx&~rxi; edg<=rx^rxi; rxd<=rx; dsp1<=dsp+3; nsp1<=nsp+3; lenm<=fast?dlen-2:nlen-2; spr<=fast?dsp:nsp;
+  samp<=bc==spr&&!sync&&!gof&&!gos&&!rl; wrap<=bc==lenm&&!sync&&!gof&&!gos&&!rl;
   since<=edg?1:(since[11]?since:since+1);                // 마지막 에지부터 지난 시간
-  if(sync) bc<=1; else if(gof) bc<=dsp1; else if(gos) bc<=nsp1; else if(wrap) bc<=0; else bc<=bc+1;
+  rl<=sync|gof|gos; rv<=sync?12'd2:gof?dsp1:nsp1; if(rl) bc<=rv; else if(wrap) bc<=0; else bc<=bc+1;
   f1<=f0; if(f1) fast<=0; else if(gof) fast<=1; else if(gos) fast<=0;
   if(samp) begin lastb<=rxd; tog<=~tog; b0<=rxd; mv0<=since; end
   if(sync) synced<=1; else if(samp) synced<=0;
-  if(rst) begin fast<=0; bc<=0; lastb<=1; synced<=0; samp<=0; wrap<=0; tog<=0; end
+  if(rst) begin fast<=0; bc<=0; rl<=0; lastb<=1; synced<=0; samp<=0; wrap<=0; tog<=0; end
 end
 
 // ---- 뒷부분

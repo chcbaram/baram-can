@@ -191,9 +191,9 @@ def board():
         port(HX + 12, y + 28, p, "start")
     # 가운데: MCU 와 FPGA 사이
     mid = [("CAN1_TX_MCU", hp("CAN1_TX_MCU"), ep("CAN1_TX_MCU"), "d", 1), ("CAN2_TX_MCU", hp("CAN2_TX_MCU"), ep("CAN2_TX_MCU"), "d", 1), ("데이터 링크 · 4선", "SPI2", " ".join(ep(f"LINK_D{i}") for i in range(4)), "d", 2),
-           ("IRQ", hp("LINK_IRQ"), ep("LINK_IRQ"), "g", 0), ("SYNC", hp("LINK_SYNC"), ep("LINK_SYNC"), "g", 1), ("회로 올리기 · JTAG", "SPI3", "JTAG", "d", 2), ("PROGRAMN · DONE", f'{hp("FPGA_PROGRAMN")} · {hp("FPGA_DONE")}', f'{ep("FPGA_PROGRAMN")} · {ep("FPGA_DONE")}', "g", 2)]
+           ("IRQ", hp("LINK_IRQ"), ep("LINK_IRQ"), "g", 0), ("SYNC", hp("LINK_SYNC"), ep("LINK_SYNC"), "g", 1), ("제어 UART · 2선", "UART3", f'{ep("CTL_TO_FPGA")} {ep("CTL_TO_MCU")}', "d", 2), ("회로 올리기 · JTAG", "SPI3", "JTAG", "d", 2), ("PROGRAMN · DONE", f'{hp("FPGA_PROGRAMN")} · {hp("FPGA_DONE")}', f'{ep("FPGA_PROGRAMN")} · {ep("FPGA_DONE")}', "g", 2)]
     for i, (n, p, q, k, way) in enumerate(mid):
-        y = CY + 64 + i * 70
+        y = CY + 58 + i * 63
         a, b = (HX + HW + 3, y), (EX - 3, y)
         wire([b, a] if way == 0 else [a, b], k, way == 2, n)
         port(HX + HW - 12, y, p, "end")

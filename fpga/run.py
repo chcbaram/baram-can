@@ -2,13 +2,13 @@
 # -*- coding: utf-8 -*-
 """FPGA 핵심 회로의 시험과 배치.
   python3 fpga/run.py setup          도구(Yosys, nextpnr)를 fpga/build/venv 에 받는다. 컴퓨터에 이미 있으면 그것을 쓴다
-  python3 fpga/run.py test [배수]    모의실험 모두: 해독, 여유, 끼어들기, 듣기 전용, 기록과 링크
+  python3 fpga/run.py test [배수]    모의실험 모두: 해독, 여유, 끼어들기, 듣기 전용, 기록과 링크, 제어용 UART
   python3 fpga/run.py pnr [씨앗 수]  docs/pinmap/ecp5.csv 의 실제 핀으로 배치하고 속도와 크기를 본다
 필요한 것: python3, clang++(또는 g++). 만든 것은 모두 fpga/build 에 있다"""
 import collections,csv,difflib,glob,json,os,random,re,shutil,subprocess,sys
 from concurrent.futures import ThreadPoolExecutor
 H=os.path.dirname(os.path.abspath(__file__)); B=H+'/build'; os.makedirs(B,exist_ok=True); sys.path.insert(0,H+'/sim'); sys.dont_write_bytecode=True; import can
-RTL=[f'{H}/rtl/{f}.v' for f in('can_dec','chan','core')]; VPY=B+'/venv/bin/python3'
+RTL=[f'{H}/rtl/{f}.v' for f in('can_dec','chan','ctl','core')]; VPY=B+'/venv/bin/python3'
 # YoWASP 는 WebAssembly 로 돈다. 새 macOS 가 Mach 포트 예외 처리를 막아서 신호 방식으로 바꾼다
 SHIM='''import sys,wasmtime
 class C(wasmtime.Config):
@@ -90,25 +90,32 @@ def t_core(m):   # 두 채널과 외부 신호를 함께 넣고, 링크로 읽�
                 elif kd==4: wraps+=(x&0xfff)==(hi+1)&0xfff
                 elif kd==5: lost+=1
         off=[{t-k0-(z-now) for (v,t),(u,z) in zip(A[c],Q[c])} for c in range(3)]; val=all(len(A[c])==len(Q[c]) and all(v==u for (v,_),(u,_) in zip(A[c],Q[c])) for c in range(3)); E=[[l.strip() if l[0]=='F' else 'E' for l in open(p+'.exp')] for p in(a,b)]
-        return val and len(off[0]|off[1]|off[2])==1,sum(map(len,Q)),lost,wraps,E==F,sum(map(len,E)),[x[1:] for x in G if x[0]=='G'],int(next(x for x in G if x[0]=='P')[1]),tg,[int(v) for v in next(x for x in G if x[0]=='T')[1:]],[int(v) for v in next(x for x in G if x[0]=='W')[1:]]
+        return val and len(off[0]|off[1]|off[2])==1,sum(map(len,Q)),lost,wraps,E==F,sum(map(len,E)),[x[1:] for x in G if x[0]=='G'],int(next(x for x in G if x[0]=='P')[1]),tg,[int(v) for v in next(x for x in G if x[0]=='T')[1:]],[int(v) for v in next(x for x in G if x[0]=='W')[1:]],[int(v) for v in next(x for x in G if x[0]=='V')[1:]],[int(v) for v in next(x for x in G if x[0]=='S')[1:]]==[0]+[sum(l=='E' for l in e)<<16|sum(l!='E' for l in e) for e in E]
     L=par(one,[(1,0,1,25*m,0),(2,1,1,40*m,(1<<28)-300000),(3,1,2,40*m,(5<<28)-200000),(4,2,1,40*m,0)]); say(all(x[0] for x in L),'기록',f'CAN1, CAN2, 외부 신호의 변화 {sum(x[1] for x in L)}개: 값과 시각이 모두 넣은 것과 같음, 세 가지의 시각 차이 0')
     say(all(x[4] for x in L),'링크로 읽은 메시지',f'{sum(x[5] for x in L)}개(두 채널 동시, 50 MHz 4선)'); say(all(x[2]==0 for x in L) and sum(x[3] for x in L)==2,'기록을 놓침',f'{sum(x[2] for x in L)}번, 시각 넘침 알림 {sum(x[3] for x in L)}/2'); say(all(x[8]==x[9] and min(x[8]) for x in L),'링크로 쓴 규칙',f'11비트 ID(CAN1)와 29비트 ID(CAN2)의 첫 데이터마다 TRIG OUT {sum(sum(x[9]) for x in L)}/{sum(sum(x[8]) for x in L)}'); say(all(x[10][0]>50 and x[10][1]==0 for x in L),'도중에 설정 바꾸기',f'기록을 읽는 사이에 레지스터를 {sum(x[10][0] for x in L)}번 쓰고 틀린 것 {sum(x[10][1] for x in L)}'); say(all(x[6]==[['10','5']] and x[7]==0 for x in L),'설정과 송신 통과',f'GPIO 설정 맞음, 두 채널 송신이 그대로 나감')
+    say(all(x[11][1]==0 and x[11][0] and x[12] for x in L),'기록 중 UART',f'기록을 읽는 동안 쉬지 않고 쓰고 되읽기 {sum(x[11][0] for x in L)}번, 틀린 것 {sum(x[11][1] for x in L)}. 상태로 읽은 정상·오류 메시지 수도 정답과 같음')
     p,q=f'{B}/g_a.txt',f'{B}/g_b.txt'; R=random.Random(3); W=[(1,9e4)]
     for _ in range(300): W+=[(0,R.choice((5,10,15,20,35))),(1,R.choice((5,10,40,4000)))]+([(1,2000)] if R.random()<.3 else [])
     can.write(p,3,W+[(1,9e4)]); can.write(q,3,[(1,9e4)]); G=[l.split() for l in out(B+'/tb_core',p,q,'9','0').splitlines()]; A=[(int(x[2]),int(x[3])) for x in G if x[0]=='A' and x[1]=='0']; r=[int(x[1],16) for x in G if x[0]=='R']; Q=[(x>>28&1,x&0xfffffff) for x in r if x>>29==0]; lost=sum(x>>26==0x25 for x in r)
     say(len(A)==len(Q) and len({a[1]-b[1] for a,b in zip(A,Q)})==1 and not lost,'짧은 튐',f'5~35 ns 짜리 300개를 넣어 에지 {len(Q)}/{len(A)}개 기록')
 
+def t_ctl(m):   # 제어용 UART: 레지스터 표를 따로 들고 견준다. 속도 차이 -3~+3 %
+    T=collections.OrderedDict()
+    for o in par(lambda s:out(B+'/tb_ctl',str(s),str(60*m)),range(1,9)):
+        for l in o.splitlines(): k,n,b=l.split(); q=T.setdefault(k,[0,0]); q[0]+=int(n); q[1]+=int(b)
+    say(all(b==0 and n for n,b in T.values()),'제어용 UART',', '.join(f'{k} {n-b}/{n}' for k,(n,b) in T.items()))
+
 def pins():
     R=[r for r in csv.DictReader(open(H+'/../docs/pinmap/ecp5.csv',encoding='utf-8-sig')) if r['구분']=='신호']; return {r['넷']:r['볼'] for r in R}
 def top():   # 핀맵에서 top.v 와 top.lpf 를 만든다
     P=pins(); DQ=[f'SD_DQ{i}' for i in range(16)]; LD=[f'LINK_D{i}' for i in range(4)]; A=[f'SD_A{i}' for i in range(13)]; j=lambda L:','.join(L[::-1])
-    d=lambda n:'inout' if n in DQ+LD else 'output' if n.startswith(('SD_','LED','TRIG')) or n in('CAN1_TX','CAN2_TX','LINK_IRQ') or n.endswith(('_O','_OE_N')) else 'input'
-    open(B+'/top.lpf','w').write('BLOCK RESETPATHS;\nBLOCK ASYNCPATHS;\nFREQUENCY PORT "CLK_25M" 25 MHZ;\nFREQUENCY PORT "LINK_SCLK" 60 MHZ;\n'+''.join(f'LOCATE COMP "{n}" SITE "{b}";\nIOBUF PORT "{n}" IO_TYPE=LVCMOS33{"" if d(n)=="input" else " DRIVE=8"};\n' for n,b in P.items()))
+    d=lambda n:'inout' if n in DQ+LD else 'output' if n.startswith(('SD_','LED','TRIG')) or n in('CAN1_TX','CAN2_TX','LINK_IRQ','CTL_TO_MCU') or n.endswith(('_O','_OE_N')) else 'input'
+    open(B+'/top.lpf','w').write('BLOCK RESETPATHS;\nBLOCK ASYNCPATHS;\nFREQUENCY PORT "CLK_25M" 25 MHZ;\nFREQUENCY PORT "LINK_SCLK" 60 MHZ;\n'+''.join(f'LOCATE COMP "{n}" SITE "{b}";\nIOBUF PORT "{n}" IO_TYPE=LVCMOS33{" PULLMODE=UP" if n=="CTL_TO_FPGA" else "" if d(n)=="input" else " DRIVE=8"};\n' for n,b in P.items()))
     open(B+'/top.v','w').write('// run.py 가 docs/pinmap/ecp5.csv 로 만든다\nmodule top(\n'+',\n'.join(f'  {d(n)} {n}' for n in P)+f''');
 wire clk,c2,lock; pll u_pll(.clkin(CLK_25M),.clkout0(clk),.clkout1(c2),.locked(lock)); reg [3:0] rs=15; always @(posedge c2) rs<={{rs[2:0],~lock}};
 wire [3:0] lo,go,goe; wire loe;
 core u(.clk(clk),.c2(c2),.rst(rs[3]),.sck(LINK_SCLK),.cs(LINK_CS_N),.li({{{j(LD)}}}),.lo(lo),.loe(loe),.irq(LINK_IRQ),.sync(LINK_SYNC),.rxp({{CAN2_RX,CAN1_RX}}),.txm({{CAN2_TX_MCU,CAN1_TX_MCU}}),.txp({{CAN2_TX,CAN1_TX}}),
-  .ext({{GPIO4_I,GPIO3_I,GPIO2_I,GPIO1_I,EXT_IN4,EXT_IN3,EXT_IN2,EXT_IN1}}),.gpo(go),.gpoe(goe),.trg({{TRIG_OUT2,TRIG_OUT1}}),.led({{LED4,LED3,LED2,LED1}}));
+  .ext({{GPIO4_I,GPIO3_I,GPIO2_I,GPIO1_I,EXT_IN4,EXT_IN3,EXT_IN2,EXT_IN1}}),.gpo(go),.gpoe(goe),.trg({{TRIG_OUT2,TRIG_OUT1}}),.led({{LED4,LED3,LED2,LED1}}),.urx(CTL_TO_FPGA),.utx(CTL_TO_MCU));
 assign {{{j(LD)}}}=loe?lo:4'bz; assign {{GPIO4_O,GPIO3_O,GPIO2_O,GPIO1_O}}=go; assign {{GPIO4_OE_N,GPIO3_OE_N,GPIO2_OE_N,GPIO1_OE_N}}=~goe;
 // SDRAM 은 아직 컨트롤러가 없다. 핀이 쓸 수 있는 자리인지만 보려고 레지스터를 물려 둔다(보드에 올리지 않는다)
 reg [21:0] sc,so; reg [15:0] di,dq; reg dz; always @(posedge c2) begin sc<=sc+1; di<={{{j(DQ)}}}; dq<=di^sc[15:0]; dz<=sc[4]; so<=sc^{{6'b0,di}}; end
@@ -128,7 +135,7 @@ if __name__=='__main__':
     c=sys.argv[1] if len(sys.argv)>1 else ''; n=int(sys.argv[2]) if len(sys.argv)>2 else 0
     if c=='setup': subprocess.check_call([sys.executable,'-m','venv',B+'/venv']); subprocess.check_call([VPY,'-m','pip','install','-q','--disable-pip-version-check','yowasp-yosys','yowasp-nextpnr-ecp5']); print('준비됨')
     elif c=='test':
-        par(lambda a:build(*a),[('chan','tb_chan','tb_inject'),('core','tb_core')]); [f(n or 1) for f in(t_decode,t_margin,t_inject,t_core)]
+        par(lambda a:build(*a),[('chan','tb_chan','tb_inject'),('core','tb_core','tb_ctl')]); [f(n or 1) for f in(t_decode,t_margin,t_inject,t_core,t_ctl)]
     elif c=='pnr': pnr(n or 8)
     else: sys.exit(__doc__)
     print('틀린 것',bad); sys.exit(bool(bad))
