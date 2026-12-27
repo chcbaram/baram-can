@@ -1,0 +1,117 @@
+{
+  "name": "BARAM-CAN",
+  "owner_uuid": "",
+  "creator_uuid": "",
+  "created_at": "2026-12-27 16:48:30",
+  "updated_at": "2026-12-27 16:48:30",
+  "modifier_uuid": "",
+  "content": "ECP5 기반 2채널 CAN-FD 분석기 보드",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "04026e703d9c5e58",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "config": {
+    "defaultSheet": "04026e703d9c5e58",
+    "settings": {}
+  },
+  "profile": {
+    "boards": {
+      "c6dff1074e036e5e": {
+        "uuid": "c6dff1074e036e5e",
+        "title": "CAN",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "edb3943391b8d8ae": {
+        "uuid": "edb3943391b8d8ae",
+        "name": "SCH-CAN",
+        "board": "c6dff1074e036e5e",
+        "source": "",
+        "version": "1798364029720",
+        "updateTime": 1798364029720
+      }
+    },
+    "sheets": {
+      "6a7c8bca63fcb0ba": {
+        "uuid": "6a7c8bca63fcb0ba",
+        "title": "CAN",
+        "schematic_uuid": "edb3943391b8d8ae",
+        "zIndex": 5,
+        "source": "",
+        "version": "1798360568400",
+        "updateTime": 1798360568400
+      },
+      "ada915621893d3ea": {
+        "uuid": "ada915621893d3ea",
+        "title": "FPGA",
+        "schematic_uuid": "edb3943391b8d8ae",
+        "zIndex": 3,
+        "source": "",
+        "version": "1798360873316",
+        "updateTime": 1798360873316
+      },
+      "9a380c5542b4bfb3": {
+        "uuid": "9a380c5542b4bfb3",
+        "title": "IO",
+        "schematic_uuid": "edb3943391b8d8ae",
+        "zIndex": 6,
+        "source": "",
+        "version": "1798364029720",
+        "updateTime": 1798364029720
+      },
+      "f987cd3edb7a1568": {
+        "uuid": "f987cd3edb7a1568",
+        "title": "MCU",
+        "schematic_uuid": "edb3943391b8d8ae",
+        "zIndex": 2,
+        "source": "",
+        "version": "1798360651904",
+        "updateTime": 1798360651904
+      },
+      "3b919f23141fb9af": {
+        "uuid": "3b919f23141fb9af",
+        "title": "POWER",
+        "schematic_uuid": "edb3943391b8d8ae",
+        "zIndex": 1,
+        "source": "",
+        "version": "1798363810356",
+        "updateTime": 1798363810356
+      },
+      "c72bdb1b05f3a471": {
+        "uuid": "c72bdb1b05f3a471",
+        "title": "SDRAM",
+        "schematic_uuid": "edb3943391b8d8ae",
+        "zIndex": 4,
+        "source": "",
+        "version": "1798360567736",
+        "updateTime": 1798360567736
+      }
+    },
+    "pcbs": {
+      "2547e5d7527f843f": {
+        "uuid": "2547e5d7527f843f",
+        "title": "PCB-CAN",
+        "board": "c6dff1074e036e5e",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1798364051850",
+        "updateTime": 1798364051850
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": ""
+    },
+    "simSchematics": {},
+    "simulations": {}
+  }
+}

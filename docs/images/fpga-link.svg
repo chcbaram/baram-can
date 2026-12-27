@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 836" width="1400" height="836" role="img" aria-labelledby="t"><title id="t">FPGA 의 기록을 MCU 가 가져오는 방법과 속도</title>
+<rect x="0" y="0" width="1400" height="836" rx="0" fill="#fff" stroke="none" stroke-width="1"/>
+<defs><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#666"/></marker><marker id="d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f6fd6"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2e9e5b"/></marker><marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b8860b"/></marker><marker id="w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d64545"/></marker><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7a4fc9"/></marker><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0b8579"/></marker></defs>
+<text x="40" y="50" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="26" font-weight="bold" text-anchor="start" fill="#222">FPGA 의 기록을 MCU 가 가져온다</text>
+<path d="M790 45L816 45" stroke="#0b8579" stroke-width="3" fill="none"/>
+<text x="823" y="50" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#444">FPGA 회로</text>
+<path d="M929.5 45L955.5 45" stroke="#2f6fd6" stroke-width="3" fill="none"/>
+<text x="962.5" y="50" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#444">디지털</text>
+<path d="M1023 45L1049 45" stroke="#7a4fc9" stroke-width="3" fill="none"/>
+<text x="1056" y="50" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#444">MCU 펌웨어</text>
+<path d="M1162.5 45L1188.5 45" stroke="#666" stroke-width="3" fill="none"/>
+<text x="1195.5" y="50" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#444">제어</text>
+<rect x="24" y="76" width="1352" height="162" rx="10" fill="#fff" stroke="#d5d5d5" stroke-width="1"/>
+<text x="40" y="102" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="16" font-weight="bold" text-anchor="start" fill="#0b8579">1. 순서 — FPGA 가 알리면 MCU 가 DMA 로 한꺼번에 읽는다</text>
+<rect x="40" y="124" width="210" height="92" rx="8" fill="#effaf8" stroke="#0b8579" stroke-width="1.8"/>
+<text x="145" y="157" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#222">① 묶음 준비</text>
+<text x="145" y="176" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#555">기록을 4 KB 씩 모은다</text>
+<text x="145" y="193" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#555">덜 찼어도 1 ms 마다</text>
+<rect x="330" y="124" width="170" height="92" rx="8" fill="#f7f7f7" stroke="#777" stroke-width="1.8"/>
+<text x="415" y="157" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#222">② IRQ</text>
+<text x="415" y="176" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#555">“가져갈 것이 있다”</text>
+<text x="415" y="193" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#555">PB02 ← J2</text>
+<path d="M252 170L327 170" stroke="#666" stroke-width="1.8" fill="none" marker-end="url(#g)"/>
+<rect x="580" y="124" width="230" height="92" rx="8" fill="#f5f8fe" stroke="#2f6fd6" stroke-width="1.8"/>
+<text x="695" y="157" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#222">③ SPI 4선 읽기</text>
+<text x="695" y="176" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#555">MCU 가 클럭을 낸다</text>
+<text x="695" y="193" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#555">SPI2 + DMA, CPU 는 쉰다</text>
+<path d="M502 170L577 170" stroke="#666" stroke-width="1.8" fill="none" marker-end="url(#g)"/>
+<rect x="890" y="124" width="190" height="92" rx="8" fill="#f8f5fd" stroke="#7a4fc9" stroke-width="1.8"/>
+<text x="985" y="157" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#222">④ 버퍼 두 개</text>
+<text x="985" y="176" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#555">하나를 채우는 동안</text>
+<text x="985" y="193" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#555">다른 하나를 보낸다</text>
+<path d="M812 170L887 170" stroke="#2f6fd6" stroke-width="1.8" fill="none" marker-end="url(#d)"/>
+<rect x="1160" y="124" width="200" height="92" rx="8" fill="#f5f8fe" stroke="#2f6fd6" stroke-width="1.8"/>
+<text x="1260" y="166" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#222">⑤ USB High-Speed</text>
+<text x="1260" y="185" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#555">PC 로</text>
+<path d="M1082 170L1157 170" stroke="#2f6fd6" stroke-width="1.8" fill="none" marker-end="url(#d)"/>
+<rect x="24" y="254" width="1352" height="292" rx="10" fill="#fff" stroke="#d5d5d5" stroke-width="1"/>
+<text x="40" y="280" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="16" font-weight="bold" text-anchor="start" fill="#2f6fd6">2. 선에서 일어나는 일 — 클럭 두 번에 1바이트</text>
+<text x="40" y="326" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#222">CS</text>
+<text x="40" y="376" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#222">SCLK</text>
+<text x="40" y="430" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#222">D0 ~ D3</text>
+<path d="M140 306L170 306L170 332L918 332L918 306L948 306" stroke="#444" stroke-width="2.2" fill="none"/>
+<path d="M140 382L192 382L192 356L214 356L214 382L236 382L236 356L258 356L258 382L280 382L280 356L302 356L302 382L324 382L324 356L346 356L346 382L368 382L368 356L390 356L390 382L412 382L412 356L434 356L434 382L456 382L456 356L478 356L478 382L500 382L500 356L522 356L522 382L544 382L544 356L566 356L566 382L588 382L588 356L610 356L610 382L632 382L632 356L654 356L654 382L676 382L676 356L698 356L698 382L720 382L720 356L742 356L742 382L764 382L764 356L786 356L786 382L808 382L808 356L830 356L830 382L852 382L852 356L874 356L874 382L896 382L896 356L918 356L918 382L948 382" stroke="#b8860b" stroke-width="2" fill="none"/>
+<rect x="170" y="404" width="88" height="32" rx="0" fill="#e3ebfb" stroke="#fff" stroke-width="1.5"/>
+<text x="214" y="425" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">명령</text>
+<rect x="258" y="404" width="176" height="32" rx="0" fill="#e3ebfb" stroke="#fff" stroke-width="1.5"/>
+<text x="346" y="425" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">위치 · 길이</text>
+<rect x="434" y="404" width="132" height="32" rx="0" fill="#eeeeee" stroke="#fff" stroke-width="1.5"/>
+<text x="500" y="425" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">준비</text>
+<rect x="566" y="404" width="44" height="32" rx="0" fill="#d3efe9" stroke="#fff" stroke-width="1.5"/>
+<text x="588" y="425" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">B</text>
+<rect x="610" y="404" width="44" height="32" rx="0" fill="#d3efe9" stroke="#fff" stroke-width="1.5"/>
+<text x="632" y="425" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">1</text>
+<rect x="654" y="404" width="44" height="32" rx="0" fill="#d3efe9" stroke="#fff" stroke-width="1.5"/>
+<text x="676" y="425" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">0</text>
+<rect x="698" y="404" width="44" height="32" rx="0" fill="#d3efe9" stroke="#fff" stroke-width="1.5"/>
+<text x="720" y="425" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">0</text>
+<rect x="742" y="404" width="44" height="32" rx="0" fill="#d3efe9" stroke="#fff" stroke-width="1.5"/>
+<text x="764" y="425" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">0</text>
+<rect x="786" y="404" width="44" height="32" rx="0" fill="#d3efe9" stroke="#fff" stroke-width="1.5"/>
+<text x="808" y="425" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">A</text>
+<rect x="830" y="404" width="44" height="32" rx="0" fill="#d3efe9" stroke="#fff" stroke-width="1.5"/>
+<text x="852" y="425" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">E</text>
+<rect x="874" y="404" width="44" height="32" rx="0" fill="#d3efe9" stroke="#fff" stroke-width="1.5"/>
+<text x="896" y="425" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">6</text>
+<path d="M174 452L430 452" stroke="#2f6fd6" stroke-width="1.8" fill="none" marker-end="url(#d)"/>
+<text x="302" y="472" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#2f6fd6">MCU → FPGA</text>
+<path d="M570 452L914 452" stroke="#0b8579" stroke-width="1.8" fill="none" marker-end="url(#f)"/>
+<text x="742" y="472" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#0b8579">FPGA → MCU  (B1 00 0A E6)</text>
+<text x="40" y="506" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13.5" font-weight="normal" text-anchor="start" fill="#444">준비 시간은 FPGA 가 SDRAM 에서 첫 데이터를 꺼내는 시간이다. 그 뒤로는 4 KB 가 끊기지 않고 이어진다.</text>
+<text x="40" y="530" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13.5" font-weight="normal" text-anchor="start" fill="#444">규칙과 설정은 같은 선으로 반대 방향(MCU → FPGA)에 쓴다.</text>
+<rect x="990" y="294" width="370" height="236" rx="8" fill="#fffaf0" stroke="#e0bd6a" stroke-width="1.4"/>
+<text x="1010" y="322" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="15" font-weight="bold" text-anchor="start" fill="#222">왜 80 MHz 로 읽지 못하나</text>
+<text x="1010" y="352" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13.5" font-weight="normal" text-anchor="start" fill="#444">FPGA 가 데이터를 내는 시간</text>
+<text x="1340" y="352" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13.5" font-weight="bold" text-anchor="end" fill="#222">6.1 ns</text>
+<text x="1010" y="376" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13.5" font-weight="normal" text-anchor="start" fill="#444">기판의 선(왕복)</text>
+<text x="1340" y="376" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13.5" font-weight="bold" text-anchor="end" fill="#222">약 0.4 ns</text>
+<text x="1010" y="400" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13.5" font-weight="normal" text-anchor="start" fill="#444">MCU 가 미리 받아야 하는 시간</text>
+<text x="1340" y="400" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13.5" font-weight="bold" text-anchor="end" fill="#222">10 ns</text>
+<path d="M1010 410L1340 410" stroke="#cda84e" stroke-width="1.2" fill="none"/>
+<text x="1010" y="431" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13.5" font-weight="bold" text-anchor="start" fill="#222">클럭 한 주기는 이보다 길어야 한다</text>
+<text x="1340" y="431" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13.5" font-weight="bold" text-anchor="end" fill="#d64545">16.5 ns</text>
+<text x="1010" y="462" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#8a5a00">계산 한계 약 61 MHz → 30 MB/s</text>
+<text x="1010" y="486" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#0b8579">설계 목표 50 MHz → 25 MB/s</text>
+<text x="1010" y="510" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#666">MCU 의 SPI 자체 한계는 80 MHz(40 MB/s)</text>
+<rect x="24" y="562" width="1352" height="258" rx="10" fill="#fff" stroke="#d5d5d5" stroke-width="1"/>
+<text x="40" y="588" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="16" font-weight="bold" text-anchor="start" fill="#7a4fc9">3. 충분한가 — 만들어지는 양과 보낼 수 있는 양</text>
+<text x="40" y="620" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13.5" font-weight="bold" text-anchor="start" fill="#222">에지를 모두 적을 때</text>
+<text x="40" y="640" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#555">두 채널, 가장 나쁠 때</text>
+<text x="406" y="623" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13.5" font-weight="bold" text-anchor="end" fill="#222">500 kbps</text>
+<rect x="420" y="606" width="52.8" height="24" rx="3" fill="#0b8579" stroke="none" stroke-width="1" opacity="0.8"/>
+<text x="482.8" y="623" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13.5" font-weight="bold" text-anchor="start" fill="#0b8579">4 MB/s</text>
+<text x="406" y="659" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13.5" font-weight="bold" text-anchor="end" fill="#222">2 Mbps</text>
+<rect x="420" y="642" width="211.2" height="24" rx="3" fill="#0b8579" stroke="none" stroke-width="1" opacity="0.8"/>
+<text x="641.2" y="659" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13.5" font-weight="bold" text-anchor="start" fill="#0b8579">16 MB/s</text>
+<text x="406" y="695" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13.5" font-weight="bold" text-anchor="end" fill="#222">5 Mbps</text>
+<rect x="420" y="678" width="528" height="24" rx="3" fill="#d64545" stroke="none" stroke-width="1" opacity="0.8"/>
+<text x="958" y="695" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13.5" font-weight="bold" text-anchor="start" fill="#d64545">40 MB/s</text>
+<text x="406" y="731" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13.5" font-weight="bold" text-anchor="end" fill="#222">8 Mbps</text>
+<rect x="420" y="714" width="844.8" height="24" rx="3" fill="#d64545" stroke="none" stroke-width="1" opacity="0.8"/>
+<text x="1274.8" y="731" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13.5" font-weight="bold" text-anchor="start" fill="#d64545">64 MB/s</text>
+<path d="M750 596L750 754" stroke="#222" stroke-width="2" fill="none" stroke-dasharray="6 4"/>
+<text x="750" y="590" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13.5" font-weight="bold" text-anchor="middle" fill="#222">링크 25 MB/s</text>
+<text x="40" y="776" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13.5" font-weight="normal" text-anchor="start" fill="#444">2 Mbps 까지는 가장 나쁠 때도 모두 실시간으로 보낸다. 그보다 빠르면 SDRAM 에 모아 두고 해석한 프레임과 필요한 구간만 보낸다.</text>
+<text x="40" y="800" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13.5" font-weight="normal" text-anchor="start" fill="#444">가장 나쁠 때란 모든 비트가 0 과 1 로 번갈아 바뀌며 쉬지 않고 이어지는 것이다. 실제 버스에서는 훨씬 적다.</text>
+</svg>

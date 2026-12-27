@@ -1,0 +1,13 @@
+{
+ "name": "BARAM-CAN",
+ "rev": "R1.0",
+ "title": "ECP5 기반 2채널 CAN-FD 분석기 보드",
+ "schematic": "SCH-CAN",
+ "board": "CAN",
+ "pcb_name": "PCB-CAN",
+ "pages": ["POWER", "MCU", "FPGA", "SDRAM", "CAN", "IO"],
+ "size": [80, 45],
+ "layers": 4,
+ "corner": 3,
+ "hole": {"inset": 3, "d": 3.2, "pad": 5.4, "keep": 3.1}
+}

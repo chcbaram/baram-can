@@ -1,0 +1,308 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1142" width="1400" height="1142" role="img" aria-labelledby="t"><title id="t">FPGA 분석이 들어간 baram-can-studio 예상 화면</title>
+<rect x="0" y="0" width="1400" height="1142" rx="0" fill="#fff" stroke="none" stroke-width="1"/>
+<defs><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#666"/></marker><marker id="d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f6fd6"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2e9e5b"/></marker><marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b8860b"/></marker><marker id="w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d64545"/></marker><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7a4fc9"/></marker><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0b8579"/></marker></defs>
+<text x="40" y="50" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="26" font-weight="bold" text-anchor="start" fill="#222">스튜디오에서는 이렇게 달라진다</text>
+<rect x="1096" y="27" width="264" height="32" rx="6" fill="#fdf6ec" stroke="#d9a441" stroke-width="1.4"/>
+<text x="1228" y="48" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13.5" font-weight="bold" text-anchor="middle" fill="#8a5a00">예상 그림. 아직 없는 화면이다</text>
+<text x="40" y="92" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="16" font-weight="bold" text-anchor="start" fill="#555">CAN 컨트롤러만 있을 때 — 오류가 났다는 것까지 안다</text>
+<rect x="40" y="104" width="1320" height="202" rx="0" fill="#1e1e1e" stroke="#505052" stroke-width="1"/>
+<rect x="52" y="114" width="1296" height="26" rx="0" fill="#2c2c2e" stroke="none" stroke-width="1"/>
+<rect x="52" y="114" width="4" height="26" rx="0" fill="#64b4e6" stroke="none" stroke-width="1"/>
+<text x="66" y="132" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#e0e0e0">TRACE</text>
+<text x="66" y="160" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#e0e0e0">Time</text>
+<text x="220" y="160" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#e0e0e0">Ch</text>
+<text x="300" y="160" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#e0e0e0">ID</text>
+<text x="372" y="160" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#e0e0e0">Type</text>
+<text x="452" y="160" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#e0e0e0">Len</text>
+<text x="520" y="160" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#e0e0e0">Data</text>
+<rect x="52" y="170" width="1296" height="26" rx="0" fill="#242425" stroke="none" stroke-width="1"/>
+<text x="66" y="188" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#cccccc">12.345102</text>
+<text x="220" y="188" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#cccccc">CAN1</text>
+<text x="300" y="188" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#cccccc">100</text>
+<text x="372" y="188" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#cccccc">STD</text>
+<text x="452" y="188" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#cccccc">8</text>
+<text x="520" y="188" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#cccccc">B1 00 0A E6 56 78 9A 13</text>
+<text x="66" y="214" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#cccccc">12.345390</text>
+<text x="220" y="214" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#cccccc">CAN1</text>
+<text x="300" y="214" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#cccccc">2A0</text>
+<text x="372" y="214" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#cccccc">STD</text>
+<text x="452" y="214" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#cccccc">4</text>
+<text x="520" y="214" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#cccccc">10 27 00 2D</text>
+<rect x="52" y="222" width="1296" height="26" rx="0" fill="#242425" stroke="none" stroke-width="1"/>
+<text x="66" y="240" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#f06e6e">12.345663</text>
+<text x="220" y="240" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#f06e6e">CAN1</text>
+<text x="372" y="240" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#f06e6e">ERR</text>
+<text x="520" y="240" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#f06e6e">stuff error</text>
+<text x="66" y="266" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#cccccc">12.345697</text>
+<text x="220" y="266" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#cccccc">CAN1</text>
+<text x="300" y="266" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#cccccc">123</text>
+<text x="372" y="266" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#cccccc">STD</text>
+<text x="452" y="266" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#cccccc">1</text>
+<text x="520" y="266" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#cccccc">55</text>
+<rect x="52" y="274" width="1296" height="26" rx="0" fill="#242425" stroke="none" stroke-width="1"/>
+<text x="66" y="292" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#cccccc">12.345850</text>
+<text x="220" y="292" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#cccccc">CAN1</text>
+<text x="300" y="292" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#cccccc">100</text>
+<text x="372" y="292" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#cccccc">STD</text>
+<text x="452" y="292" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#cccccc">8</text>
+<text x="520" y="292" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#cccccc">B2 00 0A E8 56 78 9A 16</text>
+<text x="40" y="344" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="16" font-weight="bold" text-anchor="start" fill="#0b8579">FPGA 분석이 들어가면 — 어디서, 왜 났는지까지 안다</text>
+<rect x="40" y="356" width="1320" height="590" rx="0" fill="#1e1e1e" stroke="#505052" stroke-width="1"/>
+<rect x="52" y="366" width="900" height="26" rx="0" fill="#2c2c2e" stroke="none" stroke-width="1"/>
+<rect x="52" y="366" width="4" height="26" rx="0" fill="#64b4e6" stroke="none" stroke-width="1"/>
+<text x="66" y="384" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#e0e0e0">TRACE</text>
+<text x="66" y="412" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#e0e0e0">Time</text>
+<text x="220" y="412" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#e0e0e0">Ch</text>
+<text x="290" y="412" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#e0e0e0">ID</text>
+<text x="350" y="412" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#e0e0e0">Type</text>
+<text x="410" y="412" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#e0e0e0">Len</text>
+<text x="460" y="412" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#e0e0e0">Data</text>
+<text x="740" y="412" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#e0e0e0">Margin</text>
+<rect x="52" y="422" width="900" height="26" rx="0" fill="#242425" stroke="none" stroke-width="1"/>
+<text x="66" y="440" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#cccccc">12.345 102 330</text>
+<text x="220" y="440" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#cccccc">CAN1</text>
+<text x="290" y="440" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#cccccc">100</text>
+<text x="350" y="440" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#cccccc">STD</text>
+<text x="410" y="440" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#cccccc">8</text>
+<text x="460" y="440" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#cccccc">B1 00 0A E6 56 78 9A 13</text>
+<rect x="740" y="430" width="110" height="10" rx="0" fill="#141414" stroke="#505052" stroke-width="1"/>
+<rect x="741" y="431" width="103.95" height="8" rx="0" fill="#50c88c" stroke="none" stroke-width="1"/>
+<text x="940" y="440" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="end" fill="#50c88c">385 ns</text>
+<text x="66" y="466" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#cccccc">12.345 390 115</text>
+<text x="220" y="466" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#cccccc">CAN1</text>
+<text x="290" y="466" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#cccccc">2A0</text>
+<text x="350" y="466" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#cccccc">STD</text>
+<text x="410" y="466" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#cccccc">4</text>
+<text x="460" y="466" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#cccccc">10 27 00 2D</text>
+<rect x="740" y="456" width="110" height="10" rx="0" fill="#141414" stroke="#505052" stroke-width="1"/>
+<rect x="741" y="457" width="83.7" height="8" rx="0" fill="#dcbe64" stroke="none" stroke-width="1"/>
+<text x="940" y="466" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="end" fill="#dcbe64">310 ns</text>
+<rect x="52" y="474" width="900" height="26" rx="0" fill="#264f78" stroke="none" stroke-width="1"/>
+<text x="66" y="492" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#f06e6e">12.345 663 440</text>
+<text x="220" y="492" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#f06e6e">CAN1</text>
+<text x="290" y="492" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#f06e6e">123</text>
+<text x="350" y="492" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#f06e6e">ERR</text>
+<text x="460" y="492" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#f06e6e">stuff · DATA0 bit6 · glitch</text>
+<rect x="740" y="482" width="110" height="10" rx="0" fill="#141414" stroke="#505052" stroke-width="1"/>
+<text x="940" y="492" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="end" fill="#f06e6e">0 ns</text>
+<text x="66" y="518" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#cccccc">12.345 697 840</text>
+<text x="220" y="518" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#cccccc">CAN1</text>
+<text x="290" y="518" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#cccccc">123</text>
+<text x="350" y="518" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#cccccc">STD</text>
+<text x="410" y="518" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#cccccc">1</text>
+<text x="460" y="518" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#cccccc">55</text>
+<rect x="740" y="508" width="110" height="10" rx="0" fill="#141414" stroke="#505052" stroke-width="1"/>
+<rect x="741" y="509" width="102.6" height="8" rx="0" fill="#50c88c" stroke="none" stroke-width="1"/>
+<text x="940" y="518" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="end" fill="#50c88c">380 ns</text>
+<rect x="52" y="526" width="900" height="26" rx="0" fill="#242425" stroke="none" stroke-width="1"/>
+<text x="66" y="544" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#cccccc">12.345 850 245</text>
+<text x="220" y="544" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#cccccc">CAN1</text>
+<text x="290" y="544" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#cccccc">100</text>
+<text x="350" y="544" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#cccccc">STD</text>
+<text x="410" y="544" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#cccccc">8</text>
+<text x="460" y="544" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#cccccc">B2 00 0A E8 56 78 9A 16</text>
+<rect x="740" y="534" width="110" height="10" rx="0" fill="#141414" stroke="#505052" stroke-width="1"/>
+<rect x="741" y="535" width="103.95" height="8" rx="0" fill="#50c88c" stroke="none" stroke-width="1"/>
+<text x="940" y="544" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="end" fill="#50c88c">385 ns</text>
+<rect x="52" y="570" width="900" height="26" rx="0" fill="#2c2c2e" stroke="none" stroke-width="1"/>
+<rect x="52" y="570" width="4" height="26" rx="0" fill="#64b4e6" stroke="none" stroke-width="1"/>
+<text x="66" y="588" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#e0e0e0">WAVE — CAN1 · 123</text>
+<rect x="151" y="610" width="280.143" height="24" rx="0" fill="#5d5230" stroke="none" stroke-width="1"/>
+<text x="291.071" y="627" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#e0e0e0">DLC 1</text>
+<rect x="433.143" y="610" width="110.857" height="24" rx="0" fill="#2c5a40" stroke="none" stroke-width="1"/>
+<text x="488.571" y="627" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#e0e0e0">DATA</text>
+<rect x="546" y="610" width="393" height="24" rx="0" fill="#6b3535" stroke="none" stroke-width="1"/>
+<text x="742.5" y="627" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#e0e0e0">ERROR FLAG</text>
+<text x="66" y="700" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="bold" text-anchor="start" fill="#64b4e6">RXD</text>
+<path d="M150 640L150 844" stroke="#343434" stroke-width="1" fill="none"/>
+<path d="M206.429 640L206.429 844" stroke="#343434" stroke-width="1" fill="none"/>
+<path d="M262.857 640L262.857 844" stroke="#343434" stroke-width="1" fill="none"/>
+<path d="M319.286 640L319.286 844" stroke="#343434" stroke-width="1" fill="none"/>
+<path d="M375.714 640L375.714 844" stroke="#343434" stroke-width="1" fill="none"/>
+<path d="M432.143 640L432.143 844" stroke="#343434" stroke-width="1" fill="none"/>
+<path d="M488.571 640L488.571 844" stroke="#343434" stroke-width="1" fill="none"/>
+<path d="M545 640L545 844" stroke="#343434" stroke-width="1" fill="none"/>
+<path d="M601.429 640L601.429 844" stroke="#343434" stroke-width="1" fill="none"/>
+<path d="M657.857 640L657.857 844" stroke="#343434" stroke-width="1" fill="none"/>
+<path d="M714.286 640L714.286 844" stroke="#343434" stroke-width="1" fill="none"/>
+<path d="M770.714 640L770.714 844" stroke="#343434" stroke-width="1" fill="none"/>
+<path d="M827.143 640L827.143 844" stroke="#343434" stroke-width="1" fill="none"/>
+<path d="M883.571 640L883.571 844" stroke="#343434" stroke-width="1" fill="none"/>
+<path d="M940 640L940 844" stroke="#343434" stroke-width="1" fill="none"/>
+<rect x="524.482" y="640" width="18.4643" height="102" rx="0" fill="#5a2a2a" stroke="none" stroke-width="1"/>
+<path d="M150 718L262.857 718L262.857 672L319.286 672L319.286 718L375.714 718L375.714 672L432.143 672L432.143 718L488.571 718L488.571 672L529.482 672L529.482 718L537.946 718L537.946 672L545 672L545 718L940 718" stroke="#64b4e6" stroke-width="2.4" fill="none" stroke-linejoin="round"/>
+<circle cx="195.143" cy="718" r="4" fill="#50c88c"/>
+<text x="195.143" y="742" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="middle" fill="#808080">0</text>
+<circle cx="251.571" cy="718" r="4" fill="#50c88c"/>
+<text x="251.571" y="742" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="middle" fill="#808080">0</text>
+<circle cx="308" cy="672" r="4" fill="#50c88c"/>
+<text x="308" y="742" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="middle" fill="#808080">1</text>
+<circle cx="364.429" cy="718" r="4" fill="#50c88c"/>
+<text x="364.429" y="742" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="middle" fill="#808080">0</text>
+<circle cx="420.857" cy="672" r="4" fill="#50c88c"/>
+<text x="420.857" y="742" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="middle" fill="#808080">1</text>
+<circle cx="477.286" cy="718" r="4" fill="#50c88c"/>
+<text x="477.286" y="742" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="middle" fill="#808080">0</text>
+<circle cx="533.714" cy="718" r="4" fill="#f06e6e"/>
+<text x="533.714" y="742" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="middle" fill="#f06e6e">0</text>
+<circle cx="590.143" cy="718" r="4" fill="#50c88c"/>
+<text x="590.143" y="742" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="middle" fill="#808080">0</text>
+<circle cx="646.571" cy="718" r="4" fill="#50c88c"/>
+<text x="646.571" y="742" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="middle" fill="#808080">0</text>
+<circle cx="703" cy="718" r="4" fill="#50c88c"/>
+<text x="703" y="742" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="middle" fill="#808080">0</text>
+<circle cx="759.429" cy="718" r="4" fill="#50c88c"/>
+<text x="759.429" y="742" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="middle" fill="#808080">0</text>
+<circle cx="815.857" cy="718" r="4" fill="#50c88c"/>
+<text x="815.857" y="742" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="middle" fill="#808080">0</text>
+<circle cx="872.286" cy="718" r="4" fill="#50c88c"/>
+<text x="872.286" y="742" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="middle" fill="#808080">0</text>
+<circle cx="928.714" cy="718" r="4" fill="#50c88c"/>
+<text x="928.714" y="742" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="middle" fill="#808080">0</text>
+<text x="66" y="742" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="normal" text-anchor="start" fill="#808080">sample</text>
+<text x="66" y="794" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="bold" text-anchor="start" fill="#dcbe64">IN1</text>
+<path d="M150 804L504.089 804L504.089 768L940 768" stroke="#dcbe64" stroke-width="2.4" fill="none"/>
+<path d="M504.089 808L504.089 834" stroke="#e0e0e0" stroke-width="1.2" fill="none"/>
+<path d="M529.482 808L529.482 834" stroke="#e0e0e0" stroke-width="1.2" fill="none"/>
+<path d="M504.089 826L529.482 826" stroke="#e0e0e0" stroke-width="1.4" fill="none"/>
+<text x="541.482" y="831" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#e0e0e0">IN1 ↑ → glitch  0.90 µs</text>
+<text x="551.946" y="696" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="bold" text-anchor="start" fill="#f06e6e">glitch 300 ns</text>
+<text x="66" y="866" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="normal" text-anchor="start" fill="#808080">bit6 = 1, but RXD dropped to 0 across the sample point. All nodes read 0.</text>
+<text x="66" y="886" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="normal" text-anchor="start" fill="#808080">error flag 10 bits, retransmit after 86.0 µs</text>
+<rect x="966" y="366" width="382" height="26" rx="0" fill="#2c2c2e" stroke="none" stroke-width="1"/>
+<rect x="966" y="366" width="4" height="26" rx="0" fill="#64b4e6" stroke="none" stroke-width="1"/>
+<text x="980" y="384" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#e0e0e0">EDGE TIMING</text>
+<text x="980" y="424" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="bold" text-anchor="start" fill="#e0e0e0">ID 100</text>
+<text x="1336" y="424" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="normal" text-anchor="end" fill="#50c88c">500.01 kbps  +20 ppm</text>
+<path d="M1026 468L1334 468" stroke="#505052" stroke-width="1" fill="none"/>
+<path d="M1180 432L1180 472" stroke="#808080" stroke-width="1" fill="none" stroke-dasharray="3 3"/>
+<rect x="1150.5" y="466.668" width="3" height="1.33201" rx="0" fill="#50c88c" stroke="none" stroke-width="1"/>
+<rect x="1154.5" y="464.854" width="3" height="3.1462" rx="0" fill="#50c88c" stroke="none" stroke-width="1"/>
+<rect x="1158.5" y="461.489" width="3" height="6.51084" rx="0" fill="#50c88c" stroke="none" stroke-width="1"/>
+<rect x="1162.5" y="456.195" width="3" height="11.8048" rx="0" fill="#50c88c" stroke="none" stroke-width="1"/>
+<rect x="1166.5" y="449.248" width="3" height="18.7524" rx="0" fill="#50c88c" stroke="none" stroke-width="1"/>
+<rect x="1170.5" y="441.901" width="3" height="26.099" rx="0" fill="#50c88c" stroke="none" stroke-width="1"/>
+<rect x="1174.5" y="436.175" width="3" height="31.8248" rx="0" fill="#50c88c" stroke="none" stroke-width="1"/>
+<rect x="1178.5" y="434" width="3" height="34" rx="0" fill="#50c88c" stroke="none" stroke-width="1"/>
+<rect x="1182.5" y="436.175" width="3" height="31.8248" rx="0" fill="#50c88c" stroke="none" stroke-width="1"/>
+<rect x="1186.5" y="441.901" width="3" height="26.099" rx="0" fill="#50c88c" stroke="none" stroke-width="1"/>
+<rect x="1190.5" y="449.248" width="3" height="18.7524" rx="0" fill="#50c88c" stroke="none" stroke-width="1"/>
+<rect x="1194.5" y="456.195" width="3" height="11.8048" rx="0" fill="#50c88c" stroke="none" stroke-width="1"/>
+<rect x="1198.5" y="461.489" width="3" height="6.51084" rx="0" fill="#50c88c" stroke="none" stroke-width="1"/>
+<rect x="1202.5" y="464.854" width="3" height="3.1462" rx="0" fill="#50c88c" stroke="none" stroke-width="1"/>
+<rect x="1206.5" y="466.668" width="3" height="1.33201" rx="0" fill="#50c88c" stroke="none" stroke-width="1"/>
+<text x="980" y="498" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="bold" text-anchor="start" fill="#e0e0e0">ID 123</text>
+<text x="1336" y="498" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="normal" text-anchor="end" fill="#50c88c">499.98 kbps  −40 ppm</text>
+<path d="M1026 542L1334 542" stroke="#505052" stroke-width="1" fill="none"/>
+<path d="M1180 506L1180 546" stroke="#808080" stroke-width="1" fill="none" stroke-dasharray="3 3"/>
+<rect x="1150.5" y="541.386" width="3" height="0.614142" rx="0" fill="#50c88c" stroke="none" stroke-width="1"/>
+<rect x="1154.5" y="540.506" width="3" height="1.49386" rx="0" fill="#50c88c" stroke="none" stroke-width="1"/>
+<rect x="1158.5" y="538.748" width="3" height="3.25157" rx="0" fill="#50c88c" stroke="none" stroke-width="1"/>
+<rect x="1162.5" y="535.667" width="3" height="6.3332" rx="0" fill="#50c88c" stroke="none" stroke-width="1"/>
+<rect x="1166.5" y="530.962" width="3" height="11.0382" rx="0" fill="#50c88c" stroke="none" stroke-width="1"/>
+<rect x="1170.5" y="524.785" width="3" height="17.2154" rx="0" fill="#50c88c" stroke="none" stroke-width="1"/>
+<rect x="1174.5" y="517.974" width="3" height="24.026" rx="0" fill="#50c88c" stroke="none" stroke-width="1"/>
+<rect x="1178.5" y="511.995" width="3" height="30.0049" rx="0" fill="#50c88c" stroke="none" stroke-width="1"/>
+<rect x="1182.5" y="508.469" width="3" height="33.531" rx="0" fill="#50c88c" stroke="none" stroke-width="1"/>
+<rect x="1186.5" y="508.469" width="3" height="33.531" rx="0" fill="#50c88c" stroke="none" stroke-width="1"/>
+<rect x="1190.5" y="511.995" width="3" height="30.0049" rx="0" fill="#50c88c" stroke="none" stroke-width="1"/>
+<rect x="1194.5" y="517.974" width="3" height="24.026" rx="0" fill="#50c88c" stroke="none" stroke-width="1"/>
+<rect x="1198.5" y="524.785" width="3" height="17.2154" rx="0" fill="#50c88c" stroke="none" stroke-width="1"/>
+<rect x="1202.5" y="530.962" width="3" height="11.0382" rx="0" fill="#50c88c" stroke="none" stroke-width="1"/>
+<rect x="1206.5" y="535.667" width="3" height="6.3332" rx="0" fill="#50c88c" stroke="none" stroke-width="1"/>
+<rect x="1210.5" y="538.748" width="3" height="3.25157" rx="0" fill="#50c88c" stroke="none" stroke-width="1"/>
+<rect x="1214.5" y="540.506" width="3" height="1.49386" rx="0" fill="#50c88c" stroke="none" stroke-width="1"/>
+<rect x="1218.5" y="541.386" width="3" height="0.614142" rx="0" fill="#50c88c" stroke="none" stroke-width="1"/>
+<text x="980" y="572" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="bold" text-anchor="start" fill="#e0e0e0">ID 2A0</text>
+<text x="1336" y="572" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" font-weight="normal" text-anchor="end" fill="#dcbe64">501.95 kbps  +0.39 %</text>
+<path d="M1026 616L1334 616" stroke="#505052" stroke-width="1" fill="none"/>
+<path d="M1180 580L1180 620" stroke="#808080" stroke-width="1" fill="none" stroke-dasharray="3 3"/>
+<rect x="1046.5" y="615.256" width="3" height="0.744205" rx="0" fill="#dcbe64" stroke="none" stroke-width="1"/>
+<rect x="1050.5" y="614.613" width="3" height="1.38735" rx="0" fill="#dcbe64" stroke="none" stroke-width="1"/>
+<rect x="1054.5" y="613.553" width="3" height="2.44702" rx="0" fill="#dcbe64" stroke="none" stroke-width="1"/>
+<rect x="1058.5" y="611.916" width="3" height="4.08362" rx="0" fill="#dcbe64" stroke="none" stroke-width="1"/>
+<rect x="1062.5" y="609.552" width="3" height="6.44775" rx="0" fill="#dcbe64" stroke="none" stroke-width="1"/>
+<rect x="1066.5" y="606.368" width="3" height="9.63223" rx="0" fill="#dcbe64" stroke="none" stroke-width="1"/>
+<rect x="1070.5" y="602.385" width="3" height="13.6145" rx="0" fill="#dcbe64" stroke="none" stroke-width="1"/>
+<rect x="1074.5" y="597.793" width="3" height="18.2068" rx="0" fill="#dcbe64" stroke="none" stroke-width="1"/>
+<rect x="1078.5" y="592.963" width="3" height="23.0367" rx="0" fill="#dcbe64" stroke="none" stroke-width="1"/>
+<rect x="1082.5" y="588.422" width="3" height="27.578" rx="0" fill="#dcbe64" stroke="none" stroke-width="1"/>
+<rect x="1086.5" y="584.764" width="3" height="31.2364" rx="0" fill="#dcbe64" stroke="none" stroke-width="1"/>
+<rect x="1090.5" y="582.525" width="3" height="33.4747" rx="0" fill="#dcbe64" stroke="none" stroke-width="1"/>
+<rect x="1094.5" y="582.059" width="3" height="33.9412" rx="0" fill="#dcbe64" stroke="none" stroke-width="1"/>
+<rect x="1098.5" y="583.439" width="3" height="32.5608" rx="0" fill="#dcbe64" stroke="none" stroke-width="1"/>
+<rect x="1102.5" y="586.446" width="3" height="29.5541" rx="0" fill="#dcbe64" stroke="none" stroke-width="1"/>
+<rect x="1106.5" y="590.62" width="3" height="25.3803" rx="0" fill="#dcbe64" stroke="none" stroke-width="1"/>
+<rect x="1110.5" y="595.378" width="3" height="20.622" rx="0" fill="#dcbe64" stroke="none" stroke-width="1"/>
+<rect x="1114.5" y="600.147" width="3" height="15.8534" rx="0" fill="#dcbe64" stroke="none" stroke-width="1"/>
+<rect x="1118.5" y="604.469" width="3" height="11.5311" rx="0" fill="#dcbe64" stroke="none" stroke-width="1"/>
+<rect x="1122.5" y="608.065" width="3" height="7.93548" rx="0" fill="#dcbe64" stroke="none" stroke-width="1"/>
+<rect x="1126.5" y="610.833" width="3" height="5.16692" rx="0" fill="#dcbe64" stroke="none" stroke-width="1"/>
+<rect x="1130.5" y="612.817" width="3" height="3.18308" rx="0" fill="#dcbe64" stroke="none" stroke-width="1"/>
+<rect x="1134.5" y="614.145" width="3" height="1.85532" rx="0" fill="#dcbe64" stroke="none" stroke-width="1"/>
+<rect x="1138.5" y="614.977" width="3" height="1.02316" rx="0" fill="#dcbe64" stroke="none" stroke-width="1"/>
+<text x="1026" y="644" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="normal" text-anchor="start" fill="#808080">−150 ns</text>
+<text x="1180" y="644" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="normal" text-anchor="middle" fill="#808080">0</text>
+<text x="1334" y="644" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="normal" text-anchor="end" fill="#808080">+150 ns</text>
+<rect x="966" y="668" width="382" height="26" rx="0" fill="#2c2c2e" stroke="none" stroke-width="1"/>
+<rect x="966" y="668" width="4" height="26" rx="0" fill="#64b4e6" stroke="none" stroke-width="1"/>
+<text x="980" y="686" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#e0e0e0">RULES</text>
+<rect x="980" y="708" width="16" height="16" rx="0" fill="#141414" stroke="#505052" stroke-width="1.2"/>
+<path d="M983 716L987 720L993 712" stroke="#e0e0e0" stroke-width="1.8" fill="none"/>
+<text x="1008" y="721" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#cccccc">IF   any error</text>
+<text x="1008" y="741" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#50c88c">THEN TRIG OUT 1 · save ±5 ms</text>
+<rect x="980" y="762" width="16" height="16" rx="0" fill="#141414" stroke="#505052" stroke-width="1.2"/>
+<path d="M983 770L987 774L993 766" stroke="#e0e0e0" stroke-width="1.8" fill="none"/>
+<text x="1008" y="775" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#cccccc">IF   ID 123 and DATA0 = 55</text>
+<text x="1008" y="795" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#50c88c">THEN TRIG OUT 2</text>
+<rect x="980" y="816" width="16" height="16" rx="0" fill="#141414" stroke="#505052" stroke-width="1.2"/>
+<path d="M983 824L987 828L993 820" stroke="#e0e0e0" stroke-width="1.8" fill="none"/>
+<text x="1008" y="829" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#cccccc">IF   IN1 ↑</text>
+<text x="1008" y="849" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#50c88c">THEN mark in trace</text>
+<rect x="980" y="870" width="16" height="16" rx="0" fill="#141414" stroke="#505052" stroke-width="1.2"/>
+<text x="1008" y="883" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#808080">IF   ID 123, DATA0 bit6</text>
+<text x="1008" y="903" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#808080">THEN drive 0  (TEST only)</text>
+<rect x="40" y="912" width="1320" height="34" rx="0" fill="#181818" stroke="#505052" stroke-width="1"/>
+<circle cx="58" cy="929" r="4" fill="#50c88c"/>
+<text x="70" y="934" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#cccccc">CAN1 OPEN 500k</text>
+<text x="230" y="934" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#50c88c">FPGA 5 ns</text>
+<text x="340" y="934" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#cccccc">BUFFER 32 MB</text>
+<text x="480" y="934" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13" font-weight="normal" text-anchor="start" fill="#f06e6e">ERR 1</text>
+<circle cx="118" cy="407" r="12" fill="#0b8579" stroke="#fff" stroke-width="1.6"/>
+<text x="118" y="412" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#fff">1</text>
+<circle cx="808" cy="407" r="12" fill="#0b8579" stroke="#fff" stroke-width="1.6"/>
+<text x="808" y="412" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#fff">2</text>
+<circle cx="700" cy="487" r="12" fill="#0b8579" stroke="#fff" stroke-width="1.6"/>
+<text x="700" y="492" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#fff">3</text>
+<circle cx="936" cy="583" r="12" fill="#0b8579" stroke="#fff" stroke-width="1.6"/>
+<text x="936" y="588" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#fff">4</text>
+<circle cx="1332" cy="379" r="12" fill="#0b8579" stroke="#fff" stroke-width="1.6"/>
+<text x="1332" y="384" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#fff">5</text>
+<circle cx="1332" cy="681" r="12" fill="#0b8579" stroke="#fff" stroke-width="1.6"/>
+<text x="1332" y="686" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#fff">6</text>
+<circle cx="52" cy="980" r="12" fill="#0b8579" stroke="#fff" stroke-width="1.6"/>
+<text x="52" y="985" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#fff">1</text>
+<text x="74" y="985" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="15" font-weight="bold" text-anchor="start" fill="#0b8579">시각이 5 ns 단위</text>
+<text x="74" y="1008" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#444">CAN1 · CAN2 · 외부 신호가 같은 시계를 쓴다</text>
+<circle cx="496" cy="980" r="12" fill="#0b8579" stroke="#fff" stroke-width="1.6"/>
+<text x="496" y="985" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#fff">2</text>
+<text x="518" y="985" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="15" font-weight="bold" text-anchor="start" fill="#0b8579">여유(Margin) 열</text>
+<text x="518" y="1008" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#444">오류가 나기 전에 위험한 ID 를 찾는다. 2A0 이 그렇다</text>
+<circle cx="940" cy="980" r="12" fill="#0b8579" stroke="#fff" stroke-width="1.6"/>
+<text x="940" y="985" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#fff">3</text>
+<text x="962" y="985" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="15" font-weight="bold" text-anchor="start" fill="#0b8579">오류의 자리와 이유</text>
+<text x="962" y="1008" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#444">“데이터 첫 바이트의 비트 6 에서 짧은 튐”까지 나온다</text>
+<circle cx="52" cy="1054" r="12" fill="#0b8579" stroke="#fff" stroke-width="1.6"/>
+<text x="52" y="1059" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#fff">4</text>
+<text x="74" y="1059" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="15" font-weight="bold" text-anchor="start" fill="#0b8579">오류 줄을 누르면 그 순간의 파형</text>
+<text x="74" y="1082" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#444">튐이 읽는 자리와 겹쳤고, 0.9 µs 앞에서 IN1 이 켜졌다</text>
+<circle cx="496" cy="1054" r="12" fill="#0b8579" stroke="#fff" stroke-width="1.6"/>
+<text x="496" y="1059" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#fff">5</text>
+<text x="518" y="1059" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="15" font-weight="bold" text-anchor="start" fill="#0b8579">ID 마다 에지 위치와 비트 속도</text>
+<text x="518" y="1082" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#444">2A0 을 보내는 장치의 시계가 0.39 % 빠르다</text>
+<circle cx="940" cy="1054" r="12" fill="#0b8579" stroke="#fff" stroke-width="1.6"/>
+<text x="940" y="1059" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#fff">6</text>
+<text x="962" y="1059" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="15" font-weight="bold" text-anchor="start" fill="#0b8579">조건과 동작</text>
+<text x="962" y="1082" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#444">오실로스코프 트리거, 앞뒤 파형 저장, 시험용 끼어들기</text>
+<text x="40" y="1118" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#666">숫자는 예시다. 오류가 난 비트, 오류 표시 길이, 다시 보내는 시각은 500 kbps · ID 0x123 · 데이터 0x55 로 계산했다.</text>
+</svg>

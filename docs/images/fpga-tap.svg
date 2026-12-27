@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1164" width="1400" height="1164" role="img" aria-labelledby="t"><title id="t">FPGA 가 CAN 선에 붙는 자리</title>
+<rect x="0" y="0" width="1400" height="1164" rx="0" fill="#fff" stroke="none" stroke-width="1"/>
+<defs><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#666"/></marker><marker id="d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f6fd6"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2e9e5b"/></marker><marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b8860b"/></marker><marker id="w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d64545"/></marker><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7a4fc9"/></marker><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0b8579"/></marker></defs>
+<text x="40" y="50" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="26" font-weight="bold" text-anchor="start" fill="#222">FPGA 는 어디에서 신호를 보나</text>
+<path d="M870 45L896 45" stroke="#2e9e5b" stroke-width="3" fill="none"/>
+<text x="903" y="50" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#444">CAN 버스</text>
+<path d="M998 45L1024 45" stroke="#2f6fd6" stroke-width="3" fill="none"/>
+<text x="1031" y="50" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#444">디지털 신호</text>
+<path d="M1126 45L1152 45" stroke="#0b8579" stroke-width="3" fill="none"/>
+<text x="1159" y="50" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#444">FPGA 회로</text>
+<path d="M1265.5 45L1291.5 45" stroke="#7a4fc9" stroke-width="3" fill="none"/>
+<text x="1298.5" y="50" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#444">MCU</text>
+<rect x="24" y="76" width="1352" height="334" rx="10" fill="#fff" stroke="#d5d5d5" stroke-width="1"/>
+<text x="40" y="102" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="16" font-weight="bold" text-anchor="start" fill="#0b8579">가. 듣기 — 버스로 아무것도 내보내지 않는다</text>
+<text x="40" y="128" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13.5" font-weight="normal" text-anchor="start" fill="#444">수신선(RXD)은 둘로 갈라져 있다. 송신선은 FPGA 가 1 로 막아 두므로 MCU 의 ACK 도 나가지 않는다.</text>
+<rect x="40" y="190" width="170" height="190" rx="8" fill="#f8f5fd" stroke="#7a4fc9" stroke-width="1.8"/>
+<text x="125" y="281" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#222">MCU</text>
+<text x="125" y="300" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#555">CAN 컨트롤러</text>
+<rect x="340" y="180" width="520" height="210" rx="10" fill="#effaf8" stroke="#0b8579" stroke-width="1.8"/>
+<text x="356" y="378" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#0b8579">FPGA (ECP5)</text>
+<rect x="1000" y="190" width="130" height="190" rx="8" fill="#f3fbf6" stroke="#2e9e5b" stroke-width="1.8"/>
+<text x="1065" y="281" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#222">트랜시버</text>
+<text x="1065" y="300" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#555">TCAN1044V</text>
+<path d="M1236 190L1236 380" stroke="#2e9e5b" stroke-width="3" fill="none"/>
+<text x="1236" y="183" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#2e9e5b">H</text>
+<path d="M1254 190L1254 380" stroke="#2e9e5b" stroke-width="3" fill="none"/>
+<text x="1254" y="183" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#2e9e5b">L</text>
+<text x="1245" y="400" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#444">CAN 버스</text>
+<path d="M1132 285L1233 285" stroke="#2e9e5b" stroke-width="1.8" fill="none" marker-start="url(#b)" marker-end="url(#b)"/>
+<rect x="1290" y="210" width="76" height="60" rx="8" fill="#f3fbf6" stroke="#2e9e5b" stroke-width="1.8"/>
+<text x="1328" y="245" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#222">장치 A</text>
+<path d="M1255 240L1290 240" stroke="#2e9e5b" stroke-width="2" fill="none"/>
+<rect x="1290" y="300" width="76" height="60" rx="8" fill="#f3fbf6" stroke="#2e9e5b" stroke-width="1.8"/>
+<text x="1328" y="335" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#222">장치 B</text>
+<path d="M1255 330L1290 330" stroke="#2e9e5b" stroke-width="2" fill="none"/>
+<rect x="560" y="198" width="180" height="52" rx="8" fill="#effaf8" stroke="#0b8579" stroke-width="1.8"/>
+<text x="650" y="220" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#222">측정</text>
+<text x="650" y="239" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#555">시각 · 비트 해석</text>
+<path d="M997 224L743 224" stroke="#2f6fd6" stroke-width="2.6" fill="none" marker-end="url(#d)"/>
+<circle cx="930" cy="224" r="6" fill="#2f6fd6"/>
+<path d="M930 224L930 158L125 158L125 187" stroke="#2f6fd6" stroke-width="2.6" fill="none" marker-end="url(#d)"/>
+<text x="985" y="215" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="end" fill="#2f6fd6">RXD</text>
+<text x="655" y="150" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#444">같은 신호가 MCU 로도 간다. FPGA 는 엿듣기만 하므로 MCU 는 차이를 모른다</text>
+<rect x="560" y="288" width="180" height="52" rx="8" fill="#effaf8" stroke="#0b8579" stroke-width="1.8"/>
+<text x="650" y="310" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#222">차단</text>
+<text x="650" y="329" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#555">TXD = 항상 1</text>
+<path d="M212 314L557 314" stroke="#2f6fd6" stroke-width="2.6" fill="none" marker-end="url(#d)"/>
+<text x="222" y="305" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="start" fill="#2f6fd6">TX_MCU</text>
+<path d="M743 314L997 314" stroke="#2f6fd6" stroke-width="2.6" fill="none" marker-end="url(#d)"/>
+<text x="968" y="305" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="end" fill="#2f6fd6">TXD</text>
+<rect x="24" y="426" width="1352" height="334" rx="10" fill="#fff" stroke="#d5d5d5" stroke-width="1"/>
+<text x="40" y="452" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="16" font-weight="bold" text-anchor="start" fill="#0b8579">나. 통과와 끼어들기 — 원하는 순간에 0 을 덮어쓴다</text>
+<text x="40" y="478" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13.5" font-weight="normal" text-anchor="start" fill="#444">평소에는 MCU 의 송신을 그대로 통과시킨다. 조건이 맞은 비트에서만 FPGA 가 0 을 낸다. CAN 에서는 0 이 1 을 이긴다.</text>
+<rect x="40" y="540" width="170" height="190" rx="8" fill="#f8f5fd" stroke="#7a4fc9" stroke-width="1.8"/>
+<text x="125" y="631" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#222">MCU</text>
+<text x="125" y="650" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#555">CAN 컨트롤러</text>
+<rect x="340" y="530" width="520" height="210" rx="10" fill="#effaf8" stroke="#0b8579" stroke-width="1.8"/>
+<text x="356" y="728" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#0b8579">FPGA (ECP5)</text>
+<rect x="1000" y="540" width="130" height="190" rx="8" fill="#f3fbf6" stroke="#2e9e5b" stroke-width="1.8"/>
+<text x="1065" y="631" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#222">트랜시버</text>
+<text x="1065" y="650" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#555">TCAN1044V</text>
+<path d="M1236 540L1236 730" stroke="#2e9e5b" stroke-width="3" fill="none"/>
+<text x="1236" y="533" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#2e9e5b">H</text>
+<path d="M1254 540L1254 730" stroke="#2e9e5b" stroke-width="3" fill="none"/>
+<text x="1254" y="533" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#2e9e5b">L</text>
+<text x="1245" y="750" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#444">CAN 버스</text>
+<path d="M1132 635L1233 635" stroke="#2e9e5b" stroke-width="1.8" fill="none" marker-start="url(#b)" marker-end="url(#b)"/>
+<rect x="1290" y="560" width="76" height="60" rx="8" fill="#f3fbf6" stroke="#2e9e5b" stroke-width="1.8"/>
+<text x="1328" y="595" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#222">장치 A</text>
+<path d="M1255 590L1290 590" stroke="#2e9e5b" stroke-width="2" fill="none"/>
+<rect x="1290" y="650" width="76" height="60" rx="8" fill="#f3fbf6" stroke="#2e9e5b" stroke-width="1.8"/>
+<text x="1328" y="685" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#222">장치 B</text>
+<path d="M1255 680L1290 680" stroke="#2e9e5b" stroke-width="2" fill="none"/>
+<rect x="560" y="548" width="180" height="52" rx="8" fill="#effaf8" stroke="#0b8579" stroke-width="1.8"/>
+<text x="650" y="570" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#222">측정</text>
+<text x="650" y="589" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#555">시각 · 비트 해석</text>
+<path d="M997 574L743 574" stroke="#2f6fd6" stroke-width="2.6" fill="none" marker-end="url(#d)"/>
+<circle cx="930" cy="574" r="6" fill="#2f6fd6"/>
+<path d="M930 574L930 508L125 508L125 537" stroke="#2f6fd6" stroke-width="2.6" fill="none" marker-end="url(#d)"/>
+<text x="985" y="565" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="end" fill="#2f6fd6">RXD</text>
+<text x="655" y="500" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#444">FPGA 가 끼운 0 도 버스를 거쳐 되돌아오므로 MCU 도 그 결과를 본다</text>
+<rect x="560" y="638" width="180" height="52" rx="8" fill="#effaf8" stroke="#0b8579" stroke-width="1.8"/>
+<text x="650" y="660" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#222">통과 + 0 끼우기</text>
+<text x="650" y="679" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#555">둘 중 하나라도 0 이면 0</text>
+<path d="M212 664L557 664" stroke="#2f6fd6" stroke-width="2.6" fill="none" marker-end="url(#d)"/>
+<text x="222" y="655" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="start" fill="#2f6fd6">TX_MCU</text>
+<path d="M743 664L997 664" stroke="#2f6fd6" stroke-width="2.6" fill="none" marker-end="url(#d)"/>
+<text x="968" y="655" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="end" fill="#2f6fd6">TXD</text>
+<path d="M650 602L650 635" stroke="#0b8579" stroke-width="2.2" fill="none" marker-end="url(#f)"/>
+<text x="662" y="624" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#444">조건이 맞으면</text>
+<rect x="24" y="776" width="1352" height="366" rx="10" fill="#fff" stroke="#d5d5d5" stroke-width="1"/>
+<text x="40" y="802" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="16" font-weight="bold" text-anchor="start" fill="#0b8579">다. 사이에 끼우기 — 버스를 끊고 두 채널 사이에서 바꿔 전달한다</text>
+<text x="40" y="828" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13.5" font-weight="normal" text-anchor="start" fill="#444">0 을 1 로 바꾸려면 원래 신호가 상대에게 직접 닿지 않아야 한다. 그래서 CAN1 과 CAN2 사이에 보드를 넣는다.</text>
+<rect x="40" y="898" width="100" height="90" rx="8" fill="#f3fbf6" stroke="#2e9e5b" stroke-width="1.8"/>
+<text x="90" y="948" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#222">장치 A</text>
+<rect x="210" y="868" width="150" height="150" rx="8" fill="#f3fbf6" stroke="#2e9e5b" stroke-width="1.8"/>
+<text x="285" y="939" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#222">CAN1</text>
+<text x="285" y="958" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#555">단자 + 트랜시버</text>
+<rect x="470" y="854" width="460" height="178" rx="10" fill="#effaf8" stroke="#0b8579" stroke-width="1.8"/>
+<text x="486" y="1023" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#0b8579">FPGA (ECP5)</text>
+<rect x="1040" y="868" width="150" height="150" rx="8" fill="#f3fbf6" stroke="#2e9e5b" stroke-width="1.8"/>
+<text x="1115" y="939" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#222">CAN2</text>
+<text x="1115" y="958" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#555">단자 + 트랜시버</text>
+<rect x="1260" y="898" width="100" height="90" rx="8" fill="#f3fbf6" stroke="#2e9e5b" stroke-width="1.8"/>
+<text x="1310" y="948" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#222">장치 B</text>
+<path d="M142 943L207 943" stroke="#2e9e5b" stroke-width="2.6" fill="none" marker-start="url(#b)" marker-end="url(#b)"/>
+<path d="M1192 943L1257 943" stroke="#2e9e5b" stroke-width="2.6" fill="none" marker-start="url(#b)" marker-end="url(#b)"/>
+<rect x="600" y="872" width="200" height="54" rx="8" fill="#effaf8" stroke="#0b8579" stroke-width="1.8"/>
+<text x="700" y="895" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#222">A → B 전달</text>
+<text x="700" y="914" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#555">그대로 · 바꿔서 · 버림</text>
+<rect x="600" y="948" width="200" height="54" rx="8" fill="#effaf8" stroke="#0b8579" stroke-width="1.8"/>
+<text x="700" y="971" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#222">B → A 전달</text>
+<text x="700" y="990" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#555">그대로 · 바꿔서 · 버림</text>
+<path d="M362 899L597 899" stroke="#2f6fd6" stroke-width="2.6" fill="none" marker-end="url(#d)"/>
+<text x="419.5" y="890" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#2f6fd6">RXD</text>
+<path d="M803 899L1037 899" stroke="#2f6fd6" stroke-width="2.6" fill="none" marker-end="url(#d)"/>
+<text x="980" y="890" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#2f6fd6">TXD</text>
+<path d="M597 975L362 975" stroke="#2f6fd6" stroke-width="2.6" fill="none" marker-end="url(#d)"/>
+<text x="419.5" y="966" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#2f6fd6">TXD</text>
+<path d="M1037 975L803 975" stroke="#2f6fd6" stroke-width="2.6" fill="none" marker-end="url(#d)"/>
+<text x="980" y="966" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#2f6fd6">RXD</text>
+<rect x="40" y="1052" width="1320" height="72" rx="8" fill="#fdf6ec" stroke="#d9a441" stroke-width="1.4"/>
+<text x="56" y="1078" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13.5" font-weight="normal" text-anchor="start" fill="#333">주의: 내가 낸 0 은 내 RXD 로도 되돌아온다. 되돌아온 0 을 다시 전달하면 두 버스가 0 으로 굳으므로, 어느 쪽이 먼저 0 을 냈는지 기억해야 한다.</text>
+<text x="56" y="1102" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13.5" font-weight="normal" text-anchor="start" fill="#333">트랜시버를 두 번 더 지나 신호가 늦어지므로, 쓸 수 있는 속도와 선 길이는 줄어든다.</text>
+</svg>

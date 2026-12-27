@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 884" width="1400" height="884" role="img" aria-labelledby="t"><title id="t">비트를 CAN 프레임으로 읽으면서 여유를 함께 재는 방법</title>
+<rect x="0" y="0" width="1400" height="884" rx="0" fill="#fff" stroke="none" stroke-width="1"/>
+<defs><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#666"/></marker><marker id="d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f6fd6"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2e9e5b"/></marker><marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b8860b"/></marker><marker id="w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d64545"/></marker><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7a4fc9"/></marker><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0b8579"/></marker></defs>
+<text x="40" y="50" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="26" font-weight="bold" text-anchor="start" fill="#222">프레임을 읽으면서 “여유”도 잰다</text>
+<text x="1360" y="48" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="14" font-weight="normal" text-anchor="end" fill="#555">1칸 = FPGA 시계 한 번 = 5 ns. 500 kbps 는 한 비트가 400칸</text>
+<rect x="24" y="76" width="1352" height="212" rx="10" fill="#fff" stroke="#d5d5d5" stroke-width="1"/>
+<text x="40" y="102" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="16" font-weight="bold" text-anchor="start" fill="#777">1. 0 과 1 을 잘라 뜻을 읽는다 — 일반 CAN 분석기도 하는 일</text>
+<rect x="40" y="144" width="24.9057" height="90" rx="0" fill="#d9d9d9" stroke="#fff" stroke-width="1.5"/>
+<rect x="64.9057" y="144" width="273.962" height="90" rx="0" fill="#bcd6fb" stroke="#fff" stroke-width="1.5"/>
+<text x="201.887" y="136" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13.5" font-weight="bold" text-anchor="middle" fill="#222">ID = 0x123</text>
+<rect x="338.868" y="144" width="24.9057" height="90" rx="0" fill="#e6e6e6" stroke="#fff" stroke-width="1.5"/>
+<rect x="363.774" y="144" width="24.9057" height="90" rx="0" fill="#e6e6e6" stroke="#fff" stroke-width="1.5"/>
+<rect x="388.679" y="144" width="24.9057" height="90" rx="0" fill="#e6e6e6" stroke="#fff" stroke-width="1.5"/>
+<rect x="413.585" y="144" width="124.528" height="90" rx="0" fill="#fbe3a6" stroke="#fff" stroke-width="1.5"/>
+<text x="475.849" y="136" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13.5" font-weight="bold" text-anchor="middle" fill="#222">길이 = 1</text>
+<rect x="538.113" y="144" width="199.245" height="90" rx="0" fill="#bfe8cc" stroke="#fff" stroke-width="1.5"/>
+<text x="637.736" y="136" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13.5" font-weight="bold" text-anchor="middle" fill="#222">데이터 = 0x55</text>
+<rect x="737.358" y="144" width="373.585" height="90" rx="0" fill="#dccdf6" stroke="#fff" stroke-width="1.5"/>
+<text x="924.151" y="136" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13.5" font-weight="bold" text-anchor="middle" fill="#222">CRC = 0x2363</text>
+<rect x="1110.94" y="144" width="24.9057" height="90" rx="0" fill="#eeeeee" stroke="#fff" stroke-width="1.5"/>
+<rect x="1135.85" y="144" width="24.9057" height="90" rx="0" fill="#f9c6c6" stroke="#fff" stroke-width="1.5"/>
+<rect x="1160.75" y="144" width="24.9057" height="90" rx="0" fill="#eeeeee" stroke="#fff" stroke-width="1.5"/>
+<rect x="1185.66" y="144" width="174.34" height="90" rx="0" fill="#eeeeee" stroke="#fff" stroke-width="1.5"/>
+<text x="1272.83" y="136" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13.5" font-weight="bold" text-anchor="middle" fill="#222">끝</text>
+<text x="52.4528" y="136" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#222">시작</text>
+<text x="376.226" y="136" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#222">종류</text>
+<text x="1148.3" y="136" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#222">ACK</text>
+<path d="M20.0755 154L40 154L40 200L114.717 200L114.717 154L139.623 154L139.623 200L189.434 200L189.434 154L214.34 154L214.34 200L289.057 200L289.057 154L338.868 154L338.868 200L463.396 200L463.396 154L488.302 154L488.302 200L513.208 200L513.208 154L538.113 154L538.113 200L563.019 200L563.019 154L587.925 154L587.925 200L612.83 200L612.83 154L637.736 154L637.736 200L662.642 200L662.642 154L687.547 154L687.547 200L712.453 200L712.453 154L737.358 154L737.358 200L762.264 200L762.264 154L787.17 154L787.17 200L861.887 200L861.887 154L911.698 154L911.698 200L936.604 200L936.604 154L986.415 154L986.415 200L1061.13 200L1061.13 154L1135.85 154L1135.85 200L1160.75 200L1160.75 154L1360 154" stroke="#222" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+<text x="52.4528" y="226" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">0</text>
+<text x="77.3585" y="226" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">0</text>
+<text x="102.264" y="226" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">0</text>
+<text x="127.17" y="226" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">1</text>
+<text x="152.075" y="226" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">0</text>
+<text x="176.981" y="226" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">0</text>
+<text x="201.887" y="226" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">1</text>
+<text x="226.792" y="226" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">0</text>
+<text x="251.698" y="226" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">0</text>
+<text x="276.604" y="226" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">0</text>
+<text x="301.509" y="226" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">1</text>
+<text x="326.415" y="226" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">1</text>
+<text x="351.321" y="226" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">0</text>
+<text x="376.226" y="226" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">0</text>
+<text x="401.132" y="226" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">0</text>
+<text x="426.038" y="226" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">0</text>
+<text x="450.943" y="226" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">0</text>
+<rect x="464.396" y="146" width="22.9057" height="86" rx="3" fill="none" stroke="#d64545" stroke-width="2"/>
+<text x="475.849" y="226" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#d64545">1</text>
+<text x="500.755" y="226" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">0</text>
+<text x="525.66" y="226" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">1</text>
+<text x="550.566" y="226" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">0</text>
+<text x="575.472" y="226" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">1</text>
+<text x="600.377" y="226" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">0</text>
+<text x="625.283" y="226" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">1</text>
+<text x="650.189" y="226" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">0</text>
+<text x="675.094" y="226" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">1</text>
+<text x="700" y="226" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">0</text>
+<text x="724.906" y="226" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">1</text>
+<text x="749.811" y="226" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">0</text>
+<text x="774.717" y="226" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">1</text>
+<text x="799.623" y="226" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">0</text>
+<text x="824.528" y="226" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">0</text>
+<text x="849.434" y="226" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">0</text>
+<text x="874.34" y="226" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">1</text>
+<text x="899.245" y="226" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">1</text>
+<text x="924.151" y="226" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">0</text>
+<text x="949.057" y="226" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">1</text>
+<text x="973.962" y="226" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">1</text>
+<text x="998.868" y="226" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">0</text>
+<text x="1023.77" y="226" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">0</text>
+<text x="1048.68" y="226" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">0</text>
+<text x="1073.58" y="226" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">1</text>
+<text x="1098.49" y="226" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">1</text>
+<text x="1123.4" y="226" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">1</text>
+<text x="1148.3" y="226" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">0</text>
+<text x="1173.21" y="226" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">1</text>
+<text x="1198.11" y="226" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">1</text>
+<text x="1223.02" y="226" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">1</text>
+<text x="1247.92" y="226" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">1</text>
+<text x="1272.83" y="226" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">1</text>
+<text x="1297.74" y="226" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">1</text>
+<text x="1322.64" y="226" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">1</text>
+<text x="1347.55" y="226" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#333">1</text>
+<text x="475.849" y="256" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="normal" text-anchor="middle" fill="#d64545">0 이 5번 이어져서 끼워 넣은 비트. 읽을 때 뺀다</text>
+<text x="1360" y="256" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="14" font-weight="bold" text-anchor="end" fill="#222">결과: ID 0x123, 데이터 55, CRC 맞음</text>
+<rect x="24" y="304" width="1352" height="382" rx="10" fill="#fff" stroke="#d5d5d5" stroke-width="1"/>
+<text x="40" y="330" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="16" font-weight="bold" text-anchor="start" fill="#0b8579">2. 읽는 순간까지 얼마나 여유가 있었는지 잰다 — FPGA 가 더 하는 일</text>
+<text x="40" y="356" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13.5" font-weight="normal" text-anchor="start" fill="#444">0 다음에 1 이 오는 비트 하나를 크게 본 것이다. 값은 비트의 80 % 자리(320칸)에서 한 번 읽는다. 그 전에 신호가 1 로 올라와 있어야 한다.</text>
+<rect x="40" y="372" width="424" height="296" rx="8" fill="#f3fbf6" stroke="#2e9e5b" stroke-width="1.6"/>
+<text x="58" y="398" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="16" font-weight="bold" text-anchor="start" fill="#2e9e5b">정상</text>
+<text x="97.84" y="398" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#555">신호가 바로 올라온다</text>
+<rect x="98" y="436" width="320" height="88" rx="0" fill="#fff" stroke="#ccc" stroke-width="1" stroke-dasharray="4 4"/>
+<path d="M56 510L110 510L118 450L448 450" stroke="#2f6fd6" stroke-width="3" fill="none" stroke-linejoin="round"/>
+<path d="M354 426L354 524" stroke="#0b8579" stroke-width="2.4" fill="none"/>
+<circle cx="354" cy="450" r="7" fill="#0b8579"/>
+<text x="354" y="420" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#0b8579">읽는 순간</text>
+<text x="62" y="502" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#2f6fd6">0</text>
+<text x="442" y="470" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="14" font-weight="bold" text-anchor="end" fill="#2f6fd6">1</text>
+<path d="M114 524L114 544" stroke="#2e9e5b" stroke-width="1.2" fill="none"/>
+<path d="M354 524L354 544" stroke="#2e9e5b" stroke-width="1.2" fill="none"/>
+<path d="M115 538L353 538" stroke="#2e9e5b" stroke-width="2" fill="none" marker-start="url(#b)" marker-end="url(#b)"/>
+<text x="234" y="560" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#2e9e5b">여유 300칸</text>
+<rect x="54" y="576" width="396" height="36" rx="5" fill="#fff" stroke="#ccc" stroke-width="1.3"/>
+<text x="66" y="599" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13.5" font-weight="bold" text-anchor="start" fill="#666">일반 분석기</text>
+<text x="166" y="599" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#333">1 을 읽음 → 정상</text>
+<rect x="54" y="620" width="396" height="36" rx="5" fill="#fff" stroke="#0b8579" stroke-width="1.3"/>
+<text x="66" y="643" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13.5" font-weight="bold" text-anchor="start" fill="#0b8579">FPGA</text>
+<text x="166" y="643" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#2e9e5b">1 을 읽음, 여유 1.5 µs</text>
+<rect x="488" y="372" width="424" height="296" rx="8" fill="#fffaf0" stroke="#b8860b" stroke-width="1.6"/>
+<text x="506" y="398" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="16" font-weight="bold" text-anchor="start" fill="#b8860b">나빠지는 중</text>
+<text x="591.76" y="398" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#555">종단 저항이 빠져 천천히 올라온다</text>
+<rect x="546" y="436" width="320" height="88" rx="0" fill="#fff" stroke="#ccc" stroke-width="1" stroke-dasharray="4 4"/>
+<path d="M504 510L734 510L742 450L896 450" stroke="#2f6fd6" stroke-width="3" fill="none" stroke-linejoin="round"/>
+<path d="M802 426L802 524" stroke="#0b8579" stroke-width="2.4" fill="none"/>
+<circle cx="802" cy="450" r="7" fill="#0b8579"/>
+<text x="802" y="420" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#0b8579">읽는 순간</text>
+<text x="510" y="502" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#2f6fd6">0</text>
+<text x="890" y="470" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="14" font-weight="bold" text-anchor="end" fill="#2f6fd6">1</text>
+<path d="M738 524L738 544" stroke="#b8860b" stroke-width="1.2" fill="none"/>
+<path d="M802 524L802 544" stroke="#b8860b" stroke-width="1.2" fill="none"/>
+<path d="M739 538L801 538" stroke="#b8860b" stroke-width="2" fill="none" marker-start="url(#k)" marker-end="url(#k)"/>
+<text x="770" y="560" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#b8860b">여유 80칸</text>
+<rect x="502" y="576" width="396" height="36" rx="5" fill="#fff" stroke="#ccc" stroke-width="1.3"/>
+<text x="514" y="599" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13.5" font-weight="bold" text-anchor="start" fill="#666">일반 분석기</text>
+<text x="614" y="599" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#333">1 을 읽음 → 정상</text>
+<rect x="502" y="620" width="396" height="36" rx="5" fill="#fff" stroke="#0b8579" stroke-width="1.3"/>
+<text x="514" y="643" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13.5" font-weight="bold" text-anchor="start" fill="#0b8579">FPGA</text>
+<text x="614" y="643" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#b8860b">1 을 읽음, 여유 0.4 µs → 위험</text>
+<rect x="936" y="372" width="424" height="296" rx="8" fill="#fef5f5" stroke="#d64545" stroke-width="1.6"/>
+<text x="954" y="398" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="16" font-weight="bold" text-anchor="start" fill="#d64545">고장</text>
+<text x="993.84" y="398" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#555">읽는 순간까지 못 올라왔다</text>
+<rect x="994" y="436" width="320" height="88" rx="0" fill="#fff" stroke="#ccc" stroke-width="1" stroke-dasharray="4 4"/>
+<path d="M952 510L1278 510L1286 450L1344 450" stroke="#2f6fd6" stroke-width="3" fill="none" stroke-linejoin="round"/>
+<path d="M1250 426L1250 524" stroke="#0b8579" stroke-width="2.4" fill="none"/>
+<circle cx="1250" cy="510" r="7" fill="#0b8579"/>
+<text x="1250" y="420" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#0b8579">읽는 순간</text>
+<text x="958" y="502" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#2f6fd6">0</text>
+<text x="1338" y="470" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="14" font-weight="bold" text-anchor="end" fill="#2f6fd6">1</text>
+<path d="M1282 524L1282 544" stroke="#d64545" stroke-width="1.2" fill="none"/>
+<path d="M1250 524L1250 544" stroke="#d64545" stroke-width="1.2" fill="none"/>
+<path d="M1251 538L1281 538" stroke="#d64545" stroke-width="2" fill="none"/>
+<text x="1266" y="560" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#d64545">40칸 늦음</text>
+<rect x="950" y="576" width="396" height="36" rx="5" fill="#fff" stroke="#ccc" stroke-width="1.3"/>
+<text x="962" y="599" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13.5" font-weight="bold" text-anchor="start" fill="#666">일반 분석기</text>
+<text x="1062" y="599" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#d64545">0 을 읽음 → 오류</text>
+<rect x="950" y="620" width="396" height="36" rx="5" fill="#fff" stroke="#0b8579" stroke-width="1.3"/>
+<text x="962" y="643" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13.5" font-weight="bold" text-anchor="start" fill="#0b8579">FPGA</text>
+<text x="1062" y="643" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#d64545">0 을 읽음, 0.2 µs 늦음, 비트 자리</text>
+<rect x="24" y="702" width="1352" height="162" rx="10" fill="#fff" stroke="#d5d5d5" stroke-width="1"/>
+<text x="40" y="728" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="16" font-weight="bold" text-anchor="start" fill="#0b8579">3. 그래서 좋은 점</text>
+<rect x="40" y="746" width="424" height="98" rx="8" fill="#effaf8" stroke="#0b8579" stroke-width="1.8"/>
+<text x="252" y="782" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">고장 나기 전에 안다</text>
+<text x="252" y="801" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#555">가운데 그림은 일반 분석기에는 정상으로 보인다</text>
+<text x="252" y="818" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#555">여유가 300칸에서 80칸으로 준 것은 FPGA 만 안다</text>
+<rect x="488" y="746" width="424" height="98" rx="8" fill="#effaf8" stroke="#0b8579" stroke-width="1.8"/>
+<text x="700" y="782" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">오류가 난 자리를 안다</text>
+<text x="700" y="801" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#555">몇 번째 비트가 얼마나 늦었는지와</text>
+<text x="700" y="818" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#555">그때의 파형이 함께 남는다</text>
+<rect x="936" y="746" width="424" height="98" rx="8" fill="#effaf8" stroke="#0b8579" stroke-width="1.8"/>
+<text x="1148" y="782" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">어느 장치인지 좁힌다</text>
+<text x="1148" y="801" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#555">여유를 ID 별로 모은다. 한 ID 만 나쁘면 그 장치,</text>
+<text x="1148" y="818" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#555">모두 나쁘면 배선이나 종단 저항을 본다</text>
+</svg>

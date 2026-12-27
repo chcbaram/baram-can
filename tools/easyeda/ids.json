@@ -1,0 +1,13 @@
+{
+ "pages": {
+  "POWER": "3b919f23141fb9af",
+  "MCU": "f987cd3edb7a1568",
+  "FPGA": "ada915621893d3ea",
+  "SDRAM": "c72bdb1b05f3a471",
+  "CAN": "6a7c8bca63fcb0ba",
+  "IO": "9a380c5542b4bfb3"
+ },
+ "sch": "edb3943391b8d8ae",
+ "board": "c6dff1074e036e5e",
+ "pcb": "2547e5d7527f843f"
+}

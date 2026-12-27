@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>BARAM-CAN 보드 3D</title>
+<meta name="claude:search" content="A 3D viewer of BARAM-CAN, a concept CAN-FD analyzer circuit board with an ECP5 FPGA, an HPM5361 MCU and SDRAM. Switch between a two-channel 80×40 mm board and four-channel boards of 80×50, 70×50 and 100×60 mm, turn and zoom the purple board, and compare how tightly each is packed. PCB layout preview, board size comparison.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f0f7,#17121f);--ink:light-dark(#1d1530,#f0ebf8);--soft:light-dark(#5b5070,#b5a9ca);--card:light-dark(#fff,#241c31);--on:#5b2f91}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:auto;padding:20px 16px 48px}
+h1{font-size:clamp(24px,4vw,34px);line-height:1.2;margin:0 0 14px}h2{font-size:20px;margin:32px 0 8px}
+p{margin:0 0 10px;max-width:68ch}.soft{color:var(--soft);font-size:14px}
+button{font:inherit;color:inherit;background:var(--card);border:0;border-radius:8px;min-height:44px;padding:8px 14px;cursor:pointer}
+button:focus-visible{outline:3px solid #d9a520;outline-offset:2px}button[aria-pressed=true]{background:var(--on);color:#fff}
+#sizes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:8px}#sizes b{display:block;font-size:clamp(17px,3vw,22px)}#sizes button{text-align:left}#sizes span{font-size:14px}
+#stage{position:relative;height:min(62vh,600px);min-height:340px;border-radius:10px;overflow:hidden;background:light-dark(#ddd5e8,#0f0b16);touch-action:none}
+#stage canvas{display:block}#msg{position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center}
+#views{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;margin:8px 0}.bar{height:22px;background:var(--card);border-radius:4px}.bar i{display:block;height:100%;background:var(--on);border-radius:4px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><main>
+<h1>BARAM-CAN, CAN-FD 분석기 보드</h1>
+<div id="sizes"></div>
+<div id="stage"><div id="msg">3D를 불러오는 중입니다.</div></div>
+<div id="views"><button id="vIso">비스듬히</button><button id="vTop">위에서</button><button id="vBot">뒷면</button><button id="vCan">CAN 쪽</button><button id="vUsb">USB 쪽</button><button id="ref" aria-pressed="false">90×50 mm 외곽 겹쳐 보기</button></div>
+<p class="soft">끌면 회전, 휠이나 두 손가락으로 확대합니다.</p>
+<h2 id="vt"></h2><p id="vd"></p>
+<h2>부품이 차지하는 면적</h2><div id="bars"></div>
+<p class="soft">납땜 패드와 고정 구멍 자리를 포함한 비율입니다. 배선 공간은 나머지에서 나옵니다. 배치만 검사한 개념도이고, 배선은 하지 않았습니다. 풀업 저항 같은 작은 부품 일부는 빠져 있습니다.</p>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>const D=
