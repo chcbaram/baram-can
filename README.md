@@ -4,7 +4,7 @@ USB 로 연결하는 2채널 CAN-FD 분석기 보드입니다. MCU 가 CAN 통�
 
 <img src="docs/images/placement-3d.png" width="760" alt="BARAM-CAN R1.0 3D 모습. 왼쪽 USB-C, 가운데 HPM5361 과 SDRAM 과 ECP5, 오른쪽 CAN 단자 두 개, 위쪽 JTAG 과 확장 IO">
 
-> **현재 상태:** 회로도, 부품 배치, 배선까지 끝났습니다. **아직 만들어 보지 않았고 생산 파일도 없습니다.** FPGA 회로와 MCU 펌웨어도 아직 없습니다. 아래 성능은 데이터시트와 계산으로 정한 목표이며 측정한 값이 아닙니다.
+> **현재 상태:** 회로도, 배치, 배선, 생산 파일(`hardware/production`)까지 끝났습니다. **아직 만들어 보지 않았습니다.** FPGA 회로와 MCU 펌웨어도 아직 없습니다. 아래 성능은 데이터시트와 계산으로 정한 목표이며 측정한 값이 아닙니다.
 
 ## 프로젝트 개요
 
@@ -36,7 +36,7 @@ USB 로 연결하는 2채널 CAN-FD 분석기 보드입니다. MCU 가 CAN 통�
 | 확장 IO | 입력 4, 입출력 4, 트리거 출력 2. 입력은 5 V 까지, 출력은 3.3 V |
 | 종단 저항 | 채널마다 120 Ω, 스위치로 켜고 끔 |
 | 보호 | USB·CAN·확장 IO ESD, 복귀형 퓨즈 (유지 1.1 A) |
-| 버튼·LED | RESET, BOOT / PWR, STAT, 1 ~ 4 |
+| 버튼·LED | RESET, BOOT / PWR, LED(MCU 상태), 1 ~ 4 |
 | 기판 | 80 × 45 mm, 4층, M3 홀 4개 (간격 74 × 39 mm) |
 
 CAN 과 USB 사이에 절연은 없습니다.
@@ -61,7 +61,7 @@ CAN 과 USB 사이에 절연은 없습니다.
 | 2 | L | CAN_L |
 | 3 | G | GND |
 
-### EXT IO (CN5, 2.54 mm 2 × 7 패드)
+### 확장 IO (CN5, 2.54 mm 2 × 7 패드, 실크는 EXT)
 
 핀 헤더는 조립하지 않습니다. 필요할 때 땜해서 씁니다. 보호 소자와 버퍼는 조립되어 있습니다.
 
@@ -89,7 +89,7 @@ CAN 과 USB 사이에 절연은 없습니다.
 | 8 | TX (MCU 출력) | |
 | 9, 10 | GND | |
 
-MCU JTAG 은 [BARAM-HPM-JTAG](https://github.com/chcbaram/baram-hpm-jtag) 의 CN1 과 순서가 같습니다. ECP5 JTAG 은 패드만 있고 핀 헤더는 조립하지 않습니다.
+MCU JTAG 은 [BARAM-HPM-JTAG](https://github.com/chcbaram/baram-hpm-jtag) 의 CN1 과 순서가 같습니다. ECP5 JTAG 은 패드만 있고 핀 헤더는 조립하지 않습니다. 윗면 실크는 둘 다 JTAG 이고, 아랫면에는 ECP5 JTAG 으로 나누어 적혀 있습니다.
 
 ## 보드
 

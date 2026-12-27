@@ -18,9 +18,10 @@ with zipfile.ZipFile(f'{O}Gerber_{N}.zip','w',zipfile.ZIP_DEFLATED) as Z:
         if n.startswith('Gerber_') or n.endswith('.DRL'): Z.writestr(n,B.read(f) if n==f else A.read(n))
 R=lambda f:list(csv.DictReader(io.StringIO(open(f'{S}/{f}',encoding='utf-16').read()),delimiter='\t'))
 b,p=R('bom.csv'),R('pos.csv'); mm=lambda v:'%.4f'%float(v.replace('mm',''))
+x=sorted(d for r in b for d in r['Designator'].split(',')); no=sorted(r['Designator'] for r in p if r['Designator'] not in x); p=[r for r in p if r['Designator'] in x]   # BOM 에서 뺀 부품은 좌표에서도 뺀다
 def out(n,head,rows):
     with open(O+n,'w',newline='',encoding='utf-8-sig') as h: w=csv.writer(h); w.writerow(head); w.writerows(rows)
 out(f'BOM_{N}.csv',['Comment','Designator','Footprint','JLCPCB Part #','Manufacturer Part','Quantity'],[[r['Comment'],r['Designator'],r['Footprint'],r['Supplier Part'],r['Manufacturer Part'],r['Quantity']] for r in b])
 out(f'CPL_{N}.csv',['Designator','Mid X','Mid Y','Layer','Rotation'],[[r['Designator'],mm(r['Mid X']),mm(r['Mid Y']),{'T':'Top','B':'Bottom'}[r['Layer']],r['Rotation']] for r in p])
-x=sorted(d for r in b for d in r['Designator'].split(',')); assert x==sorted(r['Designator'] for r in p) and all(re.fullmatch(r'C\d+',r['Supplier Part']) for r in b)
-print('부품 구멍',sum(pd.values()),'비아',sum(vi.values()),'| BOM',len(b),'종',len(x),'개 | 좌표',len(p))
+assert x==sorted(r['Designator'] for r in p) and all(re.fullmatch(r'C\d+',r['Supplier Part']) for r in b)
+print('부품 구멍',sum(pd.values()),'비아',sum(vi.values()),'| BOM',len(b),'종',len(x),'개 | 좌표',len(p),'| 조립하지 않음',no)

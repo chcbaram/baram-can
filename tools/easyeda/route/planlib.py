@@ -15,7 +15,7 @@ def path(net,w,*pts,l=1):
     q=[pt(a) for a in pts]
     for a,b in zip(q,q[1:]):
         if a!=b: segs.append([net,l,*a,*b,w])
-VIA=[(.2,.45),(.3,.6),(.2,.4)]   # 비아 등급(구멍, 지름): 0 보통, 1 전원, 2 BGA
+VIA=[(.2,.45),(.3,.6),(.2,.45)]   # 비아 등급(구멍, 지름): 0 보통, 1 전원, 2 BGA. 지름이 0.45 보다 작으면 JLCPCB 추가 비용
 def via(net,*pts,big=True):   # big: 0.3/0.6(전원), 아니면 0.2/0.45, 숫자면 등급
     for a in pts: x,y=pt(a); vias.append([net,round(x,4),round(y,4),*VIA[int(big)]])
 X=lambda n:N[n].x

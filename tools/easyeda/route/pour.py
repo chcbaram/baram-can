@@ -103,7 +103,7 @@ m=.0254; new=dict(segs=[[s[0],s[1],rt.UX(s[2]),rt.UY(s[3]),rt.UX(s[4]),rt.UY(s[5
 f=rt.B+'route_applied.json'; old=json.load(open(f)) if os.path.exists(f) else dict(segs=[],vias=[]); t=rt.K.render(open(H+'apply.tpl.js',encoding='utf-8').read())
 for n,d in(('route_apply.js','false'),('route_dry.js','true')): open(rt.B+n,'w').write(t.replace('/*NEW*/',json.dumps(new,ensure_ascii=False)).replace('/*OLD*/',json.dumps(old,ensure_ascii=False)).replace('/*DRY*/false',d))
 print('선',len(new['segs']),'비아',len(new['vias']),'이전',len(old['segs']),len(old['vias']))
-e=.4; k=max(0,rt.K.CORNER-.4); BD=[(-W2+e+k,-H2+e),(W2-e-k,-H2+e),(W2-e,-H2+e+k),(W2-e,H2-e-k),(W2-e-k,H2-e),(-W2+e+k,H2-e),(-W2+e,H2-e-k),(-W2+e,-H2+e+k)]   # 보드 모서리 반지름을 따라 귀를 딴다
+e=.55; k=max(0,rt.K.CORNER-e); BD=[(-W2+e+k,-H2+e),(W2-e-k,-H2+e),(W2-e,-H2+e+k),(W2-e,H2-e-k),(W2-e-k,H2-e),(-W2+e+k,H2-e),(-W2+e,H2-e-k),(-W2+e,-H2+e+k)]   # 동박은 보드 끝에서 e+0.1 까지 찬다. 레일이나 패널을 V-cut 으로 자르려면 0.4 넘게 띄워야 한다(고정 구멍의 고리도). 보드 모서리 반지름을 따라 귀를 딴다
 PO=[('GND',1,BD,'GND_TOP',0),('GND',2,BD,'GND_BOT',0)]
 if rt.K.NL>2: PO+=[('GND',15,BD,'GND_IN1',0)]+[(n,16,z,'L3_'+n,i) for i,(n,z) in enumerate(plan.ZONES)]+[('GND',16,BD,'GND_IN2',len(plan.ZONES))]
 if rt.K.NL==6: PO+=[('GND',17,BD,'GND_IN3',0),('GND',18,BD,'GND_IN4',0)]
