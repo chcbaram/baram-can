@@ -106,13 +106,14 @@ MCU JTAG 은 [BARAM-HPM-JTAG](https://github.com/chcbaram/baram-hpm-jtag) 의 CN
 | 위치 | 내용 |
 |---|---|
 | [`hardware/BARAM-CAN`](hardware/BARAM-CAN) | EasyEDA Pro 프로젝트 (회로도 6페이지, PCB) |
+| [`hardware/production`](hardware/production) | 발주 파일: 거버, 부품 목록(44종 159개), 부품 좌표 |
 | [`docs/architecture.md`](docs/architecture.md) | 블록도, FPGA 의 신호 분석 방법 |
 | [`docs/STATUS.md`](docs/STATUS.md) | 진행 상태, 남은 일 |
 | [`docs/changes.md`](docs/changes.md) | 설계 결정과 이유 |
 | [`docs/pinmap`](docs/pinmap) | MCU, FPGA, SDRAM, 커넥터 핀 배정표 |
-| [`docs/bom-r1.0-draft.csv`](docs/bom-r1.0-draft.csv) | 부품 목록 초안 (조립 44종 159개) |
+| [`docs/bom-r1.0-draft.csv`](docs/bom-r1.0-draft.csv) | 부품 목록 (용도 설명이 있는 설계용. 발주에는 위의 `production` 을 쓴다) |
 | [`docs/handoff`](docs/handoff/HANDOFF.md) | 처음 기획·설계 문서 |
-| [`tools/easyeda`](tools/easyeda/README.md) | 회로도·배치 생성, 검사 스크립트 |
+| [`tools/easyeda`](tools/easyeda/README.md) | 회로도·배치·배선 생성, 검사, 발주 비용 점검 스크립트 |
 
 그림은 `python3 docs/images/gen_images.py` 로 다시 만듭니다.
 

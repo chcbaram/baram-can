@@ -6,13 +6,13 @@ EasyEDA Pro 공식 MCP(`easyeda-pro`)로 회로도와 PCB 를 그리고, 이 컴
 
 | 파일 | 내용 |
 |---|---|
-| `board.json` | 이름, 리비전, 회로도·PCB 이름, 페이지, 크기(mm), **층 수(`layers` 2·4·6)**, 모서리 반지름, 고정 구멍 |
+| `board.json` | 이름, 리비전, 회로도·PCB 이름, 페이지, 크기(mm), **층 수(`layers` 2·4·6)**, 모서리 반지름, 고정 구멍, 이미 받아들인 추가 비용(`cost_ok`) |
 | `ids.json` | 문서 uuid. `setup/new_project.py` 가 만들고 `pcb` 만 손으로 적는다 |
 | `geo.json` | 심볼 핀 좌표. `setup/geo.py` 가 더한다 |
 | `pages/*.py` | 회로도(좌표로 적는다. 도우미는 `sch.py`) |
 | `expect.py` | 데이터시트를 보고 따로 적은 핵심 연결 |
 | `pcb/layout.py` | 배치, 글자, 비울 자리, 핵심 거리 |
-| `route/plan.py` | 전원 영역, 폭, 손배선, 전류 |
+| `route/plan.py` | 전원 영역, 폭, 손배선, 전류(`SUPPLY`, `LOAD`), 보호 소자 순서(`GUARD`), 빠른 신호(`FAST`) |
 
 보드에만 있는 검사는 `layout.py`, `plan.py` 의 `CHECKS` 에 함수로 넣는다. 예제는 `tests/baram-dac`.
 
@@ -45,11 +45,13 @@ EasyEDA Pro 공식 MCP(`easyeda-pro`)로 회로도와 PCB 를 그리고, 이 컴
 3. `clang++ -O3 -march=native -std=c++17 route/nr.cpp -o build/nr`
 4. `route/run.py 8 25`(씨앗 수, 초) → `route/tidy.py`(45도, 핀 폭) → `route/smooth.py` 2~3번(곧게 펴기) → `route/pour.py 4`(스티칭과 구역 비아, 적용 스크립트) → `route/check.py build/routes_final.json`.
 5. `build/route_dry.js` → `build/route_apply.js` → `build/route_pour.js` → `pcb/drc.js`.
-6. 다시 `route/export.js` → `route/readback.py` → `route/check.py build/routes_board.json` → `route/poured.py <폴더>` → `route/power.py`.
+6. 다시 `route/export.js` → `route/readback.py` → `route/check.py build/routes_board.json` → `route/poured.py <폴더>`(걸치기만 한 전원 비아) → `route/power.py`(연결, 전압 강하, 비아·선·면의 전류) → `route/audit.py`(모양 점검).
 
 - **BGA 보드**는 `route/run.py 12 200 6 45`(씨앗 수, 초, 개선 차례, 개선 초). 이어서 줄이기만 할 때는 `run.py improve 6 45`, 풀린 결과를 다시 쓸 때는 `run.py use <결과.json>`.
 - 커넥터의 도금 없는 구멍은 `route/pegs.py` 가 PCB 파일에서 읽는다. EasyEDA 는 이 구멍을 패드로 내보내지 않는다.
 - 크게 보기: `python3 route/view.py <배선.json> <그림.png> x0 y0 x1 y1 [배율] [층]`.
+- 고리와 스침만 보기: `python3 route/loops.py <배선.json>`. `audit.py` 의 목록은 모두 고칠 것이 아니라 하나씩 보고 판단할 것이다.
+- 비아 지름을 키웠으면 `python3 route/nudge.py` 로 가까워진 비아만 조금 옮기고 `route/pour.py 4 keep`.
 - 층 그림: `python3 route/layers.py <폴더>` → `docs/images/layers.png`.
 - **사용자가 선을 고쳤으면** 6번을 하고 `python3 route/adopt.py` 로 그 상태를 기준으로 삼는다. 그 뒤에는 `run.py` 로 새로 만들지 않는다. 선만 조금 고칠 때는 `route/pour.py 4 keep`.
 
@@ -58,6 +60,10 @@ EasyEDA Pro 공식 MCP(`easyeda-pro`)로 회로도와 PCB 를 그리고, 이 컴
 1. `build/prod/` 폴더를 만들고 `pcb/production.js` invoke.
 2. `python3 pcb/production.py build/prod` → `hardware/production/`.
 3. `python3 pcb/gerber_check.py <거버 zip> <그림 폴더>`.
+
+## 비용
+
+`python3 cost.py <장 수>`: 회로도 뒤, 배선 전, 배선 뒤, 발주 전에. 비아 크기, Standard 조립을 정하는 부품, Extended 부품, 보드 크기, 구멍 밀도, 재고를 보고 조립 고정 비용과 부품 값을 어림한다. **"비용이 더 붙는 것"이 있으면 사용자에게 먼저 묻고**, 받아들인 것은 `board.json` 에 `"cost_ok": ["LFE5U"]` 처럼 적는다. 기판 값과 배송비는 들어 있지 않다.
 
 ## 그 밖
 

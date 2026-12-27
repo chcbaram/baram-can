@@ -134,7 +134,7 @@
 <rect x="264" y="944" width="180" height="84" rx="8" fill="#f8f5fd" stroke="#7a4fc9" stroke-width="1.8"/>
 <text x="354" y="973" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#222">MCU 시작</text>
 <text x="354" y="992" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#555">USB 연결을 마친다</text>
-<text x="354" y="1009" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#555">STAT LED</text>
+<text x="354" y="1009" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#555">상태 LED</text>
 <path d="M222 986L261 986" stroke="#666" stroke-width="1.8" fill="none" marker-end="url(#g)"/>
 <rect x="488" y="944" width="180" height="84" rx="8" fill="#fef5f5" stroke="#d64545" stroke-width="1.8"/>
 <text x="578" y="973" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#222">FPGA 코어 켜기</text>

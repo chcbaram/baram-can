@@ -47,7 +47,7 @@
 <text x="342" y="547" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="start" fill="#fff">XTAL</text>
 <rect x="40" y="596" width="205" height="56" rx="8" fill="#f7f7f7" stroke="#777" stroke-width="1.8"/>
 <text x="142.5" y="620" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#222">상태 LED (LED5)</text>
-<text x="142.5" y="639" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#555">STAT</text>
+<text x="142.5" y="639" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#555">LED</text>
 <path d="M327 624L247 624" stroke="#666" stroke-width="1.8" fill="none" marker-end="url(#g)"/>
 <text x="342" y="629" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="start" fill="#fff">PA09</text>
 <path d="M543 214L697 214" stroke="#2f6fd6" stroke-width="1.8" fill="none" marker-end="url(#d)"/>

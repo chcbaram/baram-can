@@ -181,7 +181,7 @@ def board():
     port = lambda x, y, s, a: text(x, y + 5, s, 12.5, "bold", a, "#fff")
     # 왼쪽: MCU 에 붙은 것
     left = [("USB-C (CN3)", "ESD(D3) · 5 V 입력", "USB HS", D, "d", 2), ("디버그 (CN6)", "JTAG · UART · 10핀", "JTAG · UART0", D, "d", 2), ("플래시 16 MB (U11)", "FPGA 회로 파일 보관", "SPI1", D, "d", 2),
-            ("버튼 (SW3 · SW4)", "RESET · BOOT", "RESETN · " + hp("BOOT_MODE0"), G, "g", 1), ("크리스털 (X1)", "24 MHz", "XTAL", K, "k", 1), ("상태 LED (LED5)", "STAT", hp("LED_STAT"), G, "g", 0)]
+            ("버튼 (SW3 · SW4)", "RESET · BOOT", "RESETN · " + hp("BOOT_MODE0"), G, "g", 1), ("크리스털 (X1)", "24 MHz", "XTAL", K, "k", 1), ("상태 LED (LED5)", "LED", hp("LED_STAT"), G, "g", 0)]
     for i, (t, s, p, c, k, way) in enumerate(left):
         y = CY + 36 + i * 82
         box(40, y, 205, 56, t, s, c)
@@ -330,7 +330,7 @@ def function():
     # 4. 켜는 순서
     y = 898
     lane(W, y, 208, "4. 켜는 순서 — FPGA 가 준비되기 전에는 버스를 건드리지 않는다", W_)
-    st = [("USB 연결", ("3.3 V → 2.5 V", "PWR LED 켜짐"), W_), ("MCU 시작", ("USB 연결을 마친다", "STAT LED"), M), ("FPGA 코어 켜기", ("FPGA_PWR_EN", "1.1 V"), W_), ("회로 올리기", ("플래시 → MCU", "→ JTAG → ECP5"), M), ("DONE 확인", ("FPGA 동작 시작",), F), ("CAN 열기", ("통과 · 듣기 선택",), M)]
+    st = [("USB 연결", ("3.3 V → 2.5 V", "PWR LED 켜짐"), W_), ("MCU 시작", ("USB 연결을 마친다", "상태 LED"), M), ("FPGA 코어 켜기", ("FPGA_PWR_EN", "1.1 V"), W_), ("회로 올리기", ("플래시 → MCU", "→ JTAG → ECP5"), M), ("DONE 확인", ("FPGA 동작 시작",), F), ("CAN 열기", ("통과 · 듣기 선택",), M)]
     for i, (t, s, c) in enumerate(st):
         x = 40 + i * 224
         box(x, y + 46, 180, 84, t, s, c)
