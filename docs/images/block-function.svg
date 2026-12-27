@@ -64,6 +64,14 @@
 <path d="M1000 370L1037 370" stroke="#0b8579" stroke-width="1.8" fill="none" marker-end="url(#f)"/>
 <path d="M1140 268L1140 325" stroke="#0b8579" stroke-width="1.8" fill="none" marker-end="url(#f)"/>
 <text x="1150" y="301" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#444">ID · 데이터</text>
+<rect x="40" y="328" width="130" height="84" rx="8" fill="#f8f5fd" stroke="#7a4fc9" stroke-width="1.8"/>
+<text x="105" y="357" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#222">PC 설정</text>
+<text x="105" y="376" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#555">통신 속도 · 규칙</text>
+<text x="105" y="393" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#555">MCU 가 전달</text>
+<path d="M105 414L105 421L1256 421L1256 238" stroke="#7a4fc9" stroke-width="1.8" fill="none"/>
+<path d="M1256 238L1243 238" stroke="#7a4fc9" stroke-width="1.8" fill="none" marker-end="url(#m)"/>
+<path d="M1256 396L1243 396" stroke="#7a4fc9" stroke-width="1.8" fill="none" marker-end="url(#m)"/>
+<text x="610" y="414" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#444">속도를 알아야 비트를 나누고, 규칙을 알아야 끼어든다</text>
 <text x="1300" y="169" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#0b8579">3번으로</text>
 <text x="1300" y="243" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#0b8579">3번으로</text>
 <text x="1300" y="375" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#0b8579">2 · 3번으로</text>

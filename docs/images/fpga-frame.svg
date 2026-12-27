@@ -1,0 +1,243 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1010" width="1400" height="1010" role="img" aria-labelledby="t"><title id="t">FPGA 가 CAN 메시지의 시작과 비트의 자리를 아는 방법</title>
+<rect x="0" y="0" width="1400" height="1010" rx="0" fill="#fff" stroke="none" stroke-width="1"/>
+<defs><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#666"/></marker><marker id="d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2f6fd6"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2e9e5b"/></marker><marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b8860b"/></marker><marker id="w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d64545"/></marker><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7a4fc9"/></marker><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0b8579"/></marker></defs>
+<text x="40" y="50" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="26" font-weight="bold" text-anchor="start" fill="#222">메시지의 시작과 자리를 아는 방법</text>
+<text x="1360" y="48" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="14" font-weight="normal" text-anchor="end" fill="#555">모두 FPGA 안에서, 메시지가 지나가는 동안 한다</text>
+<rect x="24" y="76" width="1352" height="200" rx="10" fill="#fff" stroke="#d5d5d5" stroke-width="1"/>
+<text x="40" y="102" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="16" font-weight="bold" text-anchor="start" fill="#0b8579">1. 시작을 찾는다 — 1 이 11번 이어진 뒤 처음 0 이 되는 순간</text>
+<rect x="70" y="138" width="206.4" height="88" rx="0" fill="#eee" stroke="#fff" stroke-width="1"/>
+<rect x="276.4" y="138" width="567.6" height="88" rx="0" fill="#effaf8" stroke="#fff" stroke-width="1"/>
+<rect x="844" y="138" width="51.6" height="88" rx="0" fill="#d9d9d9" stroke="#fff" stroke-width="1"/>
+<rect x="895.6" y="138" width="464.4" height="88" rx="0" fill="#bcd6fb" stroke="#fff" stroke-width="1"/>
+<text x="173.2" y="130" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13.5" font-weight="bold" text-anchor="middle" fill="#666">지나가던 메시지</text>
+<text x="560.2" y="130" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13.5" font-weight="bold" text-anchor="middle" fill="#0b8579">버스가 쉰다: 1 이 11번</text>
+<text x="869.8" y="130" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13.5" font-weight="bold" text-anchor="middle" fill="#d64545">시작</text>
+<text x="1127.8" y="130" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13.5" font-weight="bold" text-anchor="middle" fill="#2f6fd6">ID 가 이어진다</text>
+<path d="M28.72 150L70 150L70 192L121.6 192L121.6 150L224.8 150L224.8 192L276.4 192L276.4 150L844 150L844 192L998.8 192L998.8 150L1050.4 150L1050.4 192L1153.6 192L1153.6 150L1205.2 150L1205.2 192L1360 192" stroke="#222" stroke-width="2.4" fill="none" stroke-linejoin="round"/>
+<text x="302.2" y="218" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#0b8579">1</text>
+<text x="353.8" y="218" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#0b8579">2</text>
+<text x="405.4" y="218" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#0b8579">3</text>
+<text x="457" y="218" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#0b8579">4</text>
+<text x="508.6" y="218" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#0b8579">5</text>
+<text x="560.2" y="218" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#0b8579">6</text>
+<text x="611.8" y="218" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#0b8579">7</text>
+<text x="663.4" y="218" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#0b8579">8</text>
+<text x="715" y="218" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#0b8579">9</text>
+<text x="766.6" y="218" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#0b8579">10</text>
+<text x="818.2" y="218" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#0b8579">11</text>
+<path d="M844 142L844 230" stroke="#d64545" stroke-width="2.4" fill="none"/>
+<text x="40" y="260" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13.5" font-weight="normal" text-anchor="start" fill="#444">처음 켰을 때와 오류 뒤에도 이렇게 다시 찾는다. 그래서 메시지 중간부터 듣기 시작해도 다음 메시지부터 바로 읽는다.</text>
+<rect x="24" y="292" width="1352" height="146" rx="10" fill="#fff" stroke="#d5d5d5" stroke-width="1"/>
+<text x="40" y="318" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="16" font-weight="bold" text-anchor="start" fill="#0b8579">2. 비트로 나누어 센다</text>
+<rect x="40" y="334" width="424" height="86" rx="8" fill="#effaf8" stroke="#0b8579" stroke-width="1.8"/>
+<text x="252" y="364" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#222">1→0 마다 다시 맞춘다</text>
+<text x="252" y="383" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#555">장치마다 시계가 조금 달라도</text>
+<text x="252" y="400" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#555">어긋남이 쌓이지 않는다</text>
+<rect x="488" y="334" width="424" height="86" rx="8" fill="#effaf8" stroke="#0b8579" stroke-width="1.8"/>
+<text x="700" y="364" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#222">비트의 정해진 자리에서 읽는다</text>
+<text x="700" y="383" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#555">500 kbps 는 400칸 중 320칸째</text>
+<text x="700" y="400" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#555">속도와 위치는 PC 에서 설정한다</text>
+<rect x="936" y="334" width="424" height="86" rx="8" fill="#effaf8" stroke="#0b8579" stroke-width="1.8"/>
+<text x="1148" y="364" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#222">끼워 넣은 비트는 세지 않는다</text>
+<text x="1148" y="383" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#555">같은 값이 5번 이어지면 다음은 끼운 비트</text>
+<text x="1148" y="400" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#555">자리에서는 빼고 시간은 그대로 잰다</text>
+<rect x="24" y="454" width="1352" height="350" rx="10" fill="#fff" stroke="#d5d5d5" stroke-width="1"/>
+<text x="40" y="480" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="16" font-weight="bold" text-anchor="start" fill="#0b8579">3. 몇 번째 비트인지로 뜻을 안다 — 붉은 비트에서 형식이 갈라진다</text>
+<text x="40" y="521" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#222">일반 CAN</text>
+<text x="40" y="539" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#555">11비트 ID</text>
+<rect x="150" y="502" width="48" height="44" rx="0" fill="#d9d9d9" stroke="#fff" stroke-width="1.8"/>
+<text x="174" y="521" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#222">시작</text>
+<text x="174" y="538" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">0</text>
+<rect x="198" y="502" width="100" height="44" rx="0" fill="#bcd6fb" stroke="#fff" stroke-width="1.8"/>
+<text x="248" y="521" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#222">ID</text>
+<text x="248" y="538" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">1~11</text>
+<rect x="298" y="502" width="48" height="44" rx="0" fill="#e6e6e6" stroke="#fff" stroke-width="1.8"/>
+<text x="322" y="521" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#222">RTR</text>
+<text x="322" y="538" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">12</text>
+<rect x="346" y="502" width="48" height="44" rx="0" fill="#fdeaea" stroke="#fff" stroke-width="1.8"/>
+<text x="370" y="521" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#d64545">IDE 0</text>
+<text x="370" y="538" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">13</text>
+<rect x="394" y="502" width="48" height="44" rx="0" fill="#fdeaea" stroke="#fff" stroke-width="1.8"/>
+<text x="418" y="521" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#d64545">FDF 0</text>
+<text x="418" y="538" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">14</text>
+<rect x="442" y="502" width="64" height="44" rx="0" fill="#fbe3a6" stroke="#fff" stroke-width="1.8"/>
+<text x="474" y="521" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#222">길이</text>
+<text x="474" y="538" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">15~18</text>
+<rect x="506" y="502" width="236" height="44" rx="0" fill="#bfe8cc" stroke="#fff" stroke-width="1.8"/>
+<text x="624" y="521" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#222">데이터</text>
+<text x="624" y="538" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">19 ~ (0~8 바이트)</text>
+<rect x="742" y="502" width="118" height="44" rx="0" fill="#dccdf6" stroke="#fff" stroke-width="1.8"/>
+<text x="801" y="521" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#222">CRC</text>
+<text x="801" y="538" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">15비트</text>
+<rect x="860" y="502" width="84" height="44" rx="0" fill="#f9c6c6" stroke="#fff" stroke-width="1.8"/>
+<text x="902" y="521" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#222">구분 · ACK</text>
+<text x="902" y="538" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">3비트</text>
+<rect x="944" y="502" width="56" height="44" rx="0" fill="#eeeeee" stroke="#fff" stroke-width="1.8"/>
+<text x="972" y="521" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#222">끝</text>
+<text x="972" y="538" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">7비트</text>
+<rect x="347" y="502" width="46" height="44" rx="3" fill="none" stroke="#d64545" stroke-width="1.8"/>
+<rect x="395" y="502" width="46" height="44" rx="3" fill="none" stroke="#d64545" stroke-width="1.8"/>
+<text x="40" y="589" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#222">일반 CAN</text>
+<text x="40" y="607" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#555">29비트 ID</text>
+<rect x="150" y="570" width="48" height="44" rx="0" fill="#d9d9d9" stroke="#fff" stroke-width="1.8"/>
+<text x="174" y="589" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#222">시작</text>
+<text x="174" y="606" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">0</text>
+<rect x="198" y="570" width="100" height="44" rx="0" fill="#bcd6fb" stroke="#fff" stroke-width="1.8"/>
+<text x="248" y="589" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#222">ID 앞</text>
+<text x="248" y="606" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">1~11</text>
+<rect x="298" y="570" width="48" height="44" rx="0" fill="#e6e6e6" stroke="#fff" stroke-width="1.8"/>
+<text x="322" y="589" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#222">SRR</text>
+<text x="322" y="606" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">12</text>
+<rect x="346" y="570" width="48" height="44" rx="0" fill="#fdeaea" stroke="#fff" stroke-width="1.8"/>
+<text x="370" y="589" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#d64545">IDE 1</text>
+<text x="370" y="606" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">13</text>
+<rect x="394" y="570" width="112" height="44" rx="0" fill="#bcd6fb" stroke="#fff" stroke-width="1.8"/>
+<text x="450" y="589" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#222">ID 뒤</text>
+<text x="450" y="606" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">14~31</text>
+<rect x="506" y="570" width="48" height="44" rx="0" fill="#e6e6e6" stroke="#fff" stroke-width="1.8"/>
+<text x="530" y="589" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#222">RTR</text>
+<text x="530" y="606" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">32</text>
+<rect x="554" y="570" width="48" height="44" rx="0" fill="#fdeaea" stroke="#fff" stroke-width="1.8"/>
+<text x="578" y="589" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#d64545">FDF 0</text>
+<text x="578" y="606" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">33</text>
+<rect x="602" y="570" width="48" height="44" rx="0" fill="#e6e6e6" stroke="#fff" stroke-width="1.8"/>
+<text x="626" y="589" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#222">r0</text>
+<text x="626" y="606" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">34</text>
+<rect x="650" y="570" width="64" height="44" rx="0" fill="#fbe3a6" stroke="#fff" stroke-width="1.8"/>
+<text x="682" y="589" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#222">길이</text>
+<text x="682" y="606" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">35~38</text>
+<rect x="714" y="570" width="176" height="44" rx="0" fill="#bfe8cc" stroke="#fff" stroke-width="1.8"/>
+<text x="802" y="589" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#222">데이터</text>
+<text x="802" y="606" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">39 ~ (0~8 바이트)</text>
+<rect x="890" y="570" width="118" height="44" rx="0" fill="#dccdf6" stroke="#fff" stroke-width="1.8"/>
+<text x="949" y="589" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#222">CRC</text>
+<text x="949" y="606" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">15비트</text>
+<rect x="1008" y="570" width="84" height="44" rx="0" fill="#f9c6c6" stroke="#fff" stroke-width="1.8"/>
+<text x="1050" y="589" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#222">구분 · ACK</text>
+<text x="1050" y="606" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">3비트</text>
+<rect x="1092" y="570" width="56" height="44" rx="0" fill="#eeeeee" stroke="#fff" stroke-width="1.8"/>
+<text x="1120" y="589" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#222">끝</text>
+<text x="1120" y="606" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">7비트</text>
+<rect x="347" y="570" width="46" height="44" rx="3" fill="none" stroke="#d64545" stroke-width="1.8"/>
+<rect x="555" y="570" width="46" height="44" rx="3" fill="none" stroke="#d64545" stroke-width="1.8"/>
+<text x="40" y="657" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#222">CAN-FD</text>
+<text x="40" y="675" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#555">11비트 ID</text>
+<rect x="150" y="638" width="48" height="44" rx="0" fill="#d9d9d9" stroke="#fff" stroke-width="1.8"/>
+<text x="174" y="657" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#222">시작</text>
+<text x="174" y="674" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">0</text>
+<rect x="198" y="638" width="100" height="44" rx="0" fill="#bcd6fb" stroke="#fff" stroke-width="1.8"/>
+<text x="248" y="657" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#222">ID</text>
+<text x="248" y="674" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">1~11</text>
+<rect x="298" y="638" width="48" height="44" rx="0" fill="#e6e6e6" stroke="#fff" stroke-width="1.8"/>
+<text x="322" y="657" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#222">RRS</text>
+<text x="322" y="674" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">12</text>
+<rect x="346" y="638" width="48" height="44" rx="0" fill="#fdeaea" stroke="#fff" stroke-width="1.8"/>
+<text x="370" y="657" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#d64545">IDE 0</text>
+<text x="370" y="674" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">13</text>
+<rect x="394" y="638" width="48" height="44" rx="0" fill="#fdeaea" stroke="#fff" stroke-width="1.8"/>
+<text x="418" y="657" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#d64545">FDF 1</text>
+<text x="418" y="674" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">14</text>
+<rect x="442" y="638" width="48" height="44" rx="0" fill="#e6e6e6" stroke="#fff" stroke-width="1.8"/>
+<text x="466" y="657" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#222">res</text>
+<text x="466" y="674" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">15</text>
+<rect x="490" y="638" width="48" height="44" rx="0" fill="#fdeaea" stroke="#fff" stroke-width="1.8"/>
+<text x="514" y="657" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#d64545">BRS</text>
+<text x="514" y="674" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">16</text>
+<rect x="538" y="638" width="48" height="44" rx="0" fill="#e6e6e6" stroke="#fff" stroke-width="1.8"/>
+<text x="562" y="657" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#222">ESI</text>
+<text x="562" y="674" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">17</text>
+<rect x="586" y="638" width="64" height="44" rx="0" fill="#fbe3a6" stroke="#fff" stroke-width="1.8"/>
+<text x="618" y="657" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#222">길이</text>
+<text x="618" y="674" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">18~21</text>
+<rect x="650" y="638" width="210" height="44" rx="0" fill="#bfe8cc" stroke="#fff" stroke-width="1.8"/>
+<text x="755" y="657" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#222">데이터</text>
+<text x="755" y="674" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">22 ~ (0~64 바이트)</text>
+<rect x="860" y="638" width="118" height="44" rx="0" fill="#dccdf6" stroke="#fff" stroke-width="1.8"/>
+<text x="919" y="657" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#222">CRC</text>
+<text x="919" y="674" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">21 · 25비트</text>
+<path d="M528 688L978 688" stroke="#b8860b" stroke-width="3" fill="none"/>
+<rect x="978" y="638" width="84" height="44" rx="0" fill="#f9c6c6" stroke="#fff" stroke-width="1.8"/>
+<text x="1020" y="657" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#222">구분 · ACK</text>
+<text x="1020" y="674" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">3비트</text>
+<rect x="1062" y="638" width="56" height="44" rx="0" fill="#eeeeee" stroke="#fff" stroke-width="1.8"/>
+<text x="1090" y="657" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#222">끝</text>
+<text x="1090" y="674" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">7비트</text>
+<rect x="347" y="638" width="46" height="44" rx="3" fill="none" stroke="#d64545" stroke-width="1.8"/>
+<rect x="395" y="638" width="46" height="44" rx="3" fill="none" stroke="#d64545" stroke-width="1.8"/>
+<rect x="491" y="638" width="46" height="44" rx="3" fill="none" stroke="#d64545" stroke-width="1.8"/>
+<text x="40" y="725" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#222">CAN-FD</text>
+<text x="40" y="743" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#555">29비트 ID</text>
+<rect x="150" y="706" width="48" height="44" rx="0" fill="#d9d9d9" stroke="#fff" stroke-width="1.8"/>
+<text x="174" y="725" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#222">시작</text>
+<text x="174" y="742" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">0</text>
+<rect x="198" y="706" width="100" height="44" rx="0" fill="#bcd6fb" stroke="#fff" stroke-width="1.8"/>
+<text x="248" y="725" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#222">ID 앞</text>
+<text x="248" y="742" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">1~11</text>
+<rect x="298" y="706" width="48" height="44" rx="0" fill="#e6e6e6" stroke="#fff" stroke-width="1.8"/>
+<text x="322" y="725" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#222">SRR</text>
+<text x="322" y="742" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">12</text>
+<rect x="346" y="706" width="48" height="44" rx="0" fill="#fdeaea" stroke="#fff" stroke-width="1.8"/>
+<text x="370" y="725" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#d64545">IDE 1</text>
+<text x="370" y="742" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">13</text>
+<rect x="394" y="706" width="112" height="44" rx="0" fill="#bcd6fb" stroke="#fff" stroke-width="1.8"/>
+<text x="450" y="725" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#222">ID 뒤</text>
+<text x="450" y="742" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">14~31</text>
+<rect x="506" y="706" width="48" height="44" rx="0" fill="#e6e6e6" stroke="#fff" stroke-width="1.8"/>
+<text x="530" y="725" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#222">RRS</text>
+<text x="530" y="742" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">32</text>
+<rect x="554" y="706" width="48" height="44" rx="0" fill="#fdeaea" stroke="#fff" stroke-width="1.8"/>
+<text x="578" y="725" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#d64545">FDF 1</text>
+<text x="578" y="742" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">33</text>
+<rect x="602" y="706" width="48" height="44" rx="0" fill="#e6e6e6" stroke="#fff" stroke-width="1.8"/>
+<text x="626" y="725" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#222">res</text>
+<text x="626" y="742" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">34</text>
+<rect x="650" y="706" width="48" height="44" rx="0" fill="#fdeaea" stroke="#fff" stroke-width="1.8"/>
+<text x="674" y="725" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#d64545">BRS</text>
+<text x="674" y="742" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">35</text>
+<rect x="698" y="706" width="48" height="44" rx="0" fill="#e6e6e6" stroke="#fff" stroke-width="1.8"/>
+<text x="722" y="725" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#222">ESI</text>
+<text x="722" y="742" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">36</text>
+<rect x="746" y="706" width="64" height="44" rx="0" fill="#fbe3a6" stroke="#fff" stroke-width="1.8"/>
+<text x="778" y="725" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#222">길이</text>
+<text x="778" y="742" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">37~40</text>
+<rect x="810" y="706" width="130" height="44" rx="0" fill="#bfe8cc" stroke="#fff" stroke-width="1.8"/>
+<text x="875" y="725" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#222">데이터</text>
+<text x="875" y="742" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">41 ~ (0~64)</text>
+<rect x="940" y="706" width="118" height="44" rx="0" fill="#dccdf6" stroke="#fff" stroke-width="1.8"/>
+<text x="999" y="725" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#222">CRC</text>
+<text x="999" y="742" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">21 · 25비트</text>
+<path d="M688 756L1058 756" stroke="#b8860b" stroke-width="3" fill="none"/>
+<rect x="1058" y="706" width="84" height="44" rx="0" fill="#f9c6c6" stroke="#fff" stroke-width="1.8"/>
+<text x="1100" y="725" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#222">구분 · ACK</text>
+<text x="1100" y="742" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">3비트</text>
+<rect x="1142" y="706" width="56" height="44" rx="0" fill="#eeeeee" stroke="#fff" stroke-width="1.8"/>
+<text x="1170" y="725" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#222">끝</text>
+<text x="1170" y="742" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#555">7비트</text>
+<rect x="347" y="706" width="46" height="44" rx="3" fill="none" stroke="#d64545" stroke-width="1.8"/>
+<rect x="555" y="706" width="46" height="44" rx="3" fill="none" stroke="#d64545" stroke-width="1.8"/>
+<rect x="651" y="706" width="46" height="44" rx="3" fill="none" stroke="#d64545" stroke-width="1.8"/>
+<text x="40" y="788" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#444">숫자는 시작을 0 으로 센 자리(끼운 비트는 뺌). 노란 줄은 BRS 가 1 일 때 빠른 속도로 바뀌는 구간이다. 데이터의 길이는 “길이” 4비트에서 안다.</text>
+<rect x="24" y="820" width="1352" height="172" rx="10" fill="#fff" stroke="#d5d5d5" stroke-width="1"/>
+<text x="40" y="846" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="16" font-weight="bold" text-anchor="start" fill="#0b8579">4. 맞게 읽었는지 확인하고, 틀리면 1번으로 돌아간다</text>
+<rect x="40" y="864" width="276" height="62" rx="8" fill="#f7f7f7" stroke="#777" stroke-width="1.8"/>
+<text x="178" y="891" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#222">쉬는 동안 기다림</text>
+<text x="178" y="910" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#555">1 이 11번</text>
+<rect x="388" y="864" width="276" height="62" rx="8" fill="#effaf8" stroke="#0b8579" stroke-width="1.8"/>
+<text x="526" y="891" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#222">자리를 세며 읽음</text>
+<text x="526" y="910" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#555">ID → 길이 → 데이터</text>
+<path d="M318 895L385 895" stroke="#0b8579" stroke-width="1.8" fill="none" marker-end="url(#f)"/>
+<rect x="736" y="864" width="276" height="62" rx="8" fill="#effaf8" stroke="#0b8579" stroke-width="1.8"/>
+<text x="874" y="891" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#222">CRC 확인</text>
+<text x="874" y="910" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#555">맞으면 자리도 맞은 것</text>
+<path d="M666 895L733 895" stroke="#0b8579" stroke-width="1.8" fill="none" marker-end="url(#f)"/>
+<rect x="1084" y="864" width="276" height="62" rx="8" fill="#effaf8" stroke="#0b8579" stroke-width="1.8"/>
+<text x="1222" y="891" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#222">프레임으로 기록</text>
+<text x="1222" y="910" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#555">ID · 데이터 · 여유</text>
+<path d="M1014 895L1081 895" stroke="#0b8579" stroke-width="1.8" fill="none" marker-end="url(#f)"/>
+<path d="M526 928L526 956" stroke="#d64545" stroke-width="1.8" fill="none"/>
+<path d="M874 928L874 956" stroke="#d64545" stroke-width="1.8" fill="none"/>
+<path d="M874 956L178 956" stroke="#d64545" stroke-width="1.8" fill="none"/>
+<path d="M178 956L178 929" stroke="#d64545" stroke-width="1.8" fill="none" marker-end="url(#w)"/>
+<text x="700" y="976" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#d64545">같은 값이 6번 이어지거나 CRC 가 틀리면 오류로 적는다</text>
+<text x="488" y="858" font-family="Helvetica, Arial, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#444">ID 를 읽은 순간 규칙 엔진에 알린다</text>
+</svg>

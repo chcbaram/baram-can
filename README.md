@@ -4,7 +4,7 @@ USB 로 연결하는 2채널 CAN-FD 분석기 보드입니다. MCU 가 CAN 통�
 
 <img src="docs/images/placement-3d.png" width="760" alt="BARAM-CAN R1.0 3D 모습. 왼쪽 USB-C, 가운데 HPM5361 과 SDRAM 과 ECP5, 오른쪽 CAN 단자 두 개, 위쪽 JTAG 과 확장 IO">
 
-> **현재 상태:** 회로도, 배치, 배선, 생산 파일(`hardware/production`)까지 끝났습니다. **아직 만들어 보지 않았습니다.** FPGA 회로와 MCU 펌웨어도 아직 없습니다. 아래 성능은 데이터시트와 계산으로 정한 목표이며 측정한 값이 아닙니다.
+> **현재 상태:** 회로도, 배치, 배선, 생산 파일(`hardware/production`)까지 끝났습니다. **아직 만들어 보지 않았습니다.** FPGA 는 핵심 회로만 [`fpga`](fpga/README.md) 에 있고, 모의실험과 배치로 [가능한지 확인](docs/architecture.md#13-만들-수-있는지-미리-확인한-것-2026-12-27)했습니다. MCU 펌웨어는 아직 없습니다. 아래 성능은 데이터시트와 계산으로 정한 목표이며 측정한 값이 아닙니다.
 
 ## 프로젝트 개요
 
@@ -19,7 +19,7 @@ USB 로 연결하는 2채널 CAN-FD 분석기 보드입니다. MCU 가 CAN 통�
 
 <a href="docs/images/fpga-info.svg"><img src="docs/images/fpga-info.svg" width="900" alt="여유, 오류 자리, 짧은 튐, 실제 비트 길이, 시간 차이, ACK 응답의 여섯 가지와 일반 분석기의 차이"></a>
 
-신호를 어떻게 가로채고, 재고, PC 로 보내는지는 [구조와 신호 분석](docs/architecture.md) 에 그림으로 설명했습니다.
+신호를 어떻게 가로채고, 재고, PC 로 보내는지는 [구조와 신호 분석](docs/architecture.md) 에 그림으로 설명했습니다. 기능마다 어디까지 됐는지는 [FPGA 기능 목록](docs/fpga-features.md) 에 있습니다.
 
 ## 주요 사양
 
@@ -108,6 +108,8 @@ MCU JTAG 은 [BARAM-HPM-JTAG](https://github.com/chcbaram/baram-hpm-jtag) 의 CN
 | [`hardware/BARAM-CAN`](hardware/BARAM-CAN) | EasyEDA Pro 프로젝트 (회로도 6페이지, PCB) |
 | [`hardware/production`](hardware/production) | 발주 파일: 거버, 부품 목록(44종 159개), 부품 좌표 |
 | [`docs/architecture.md`](docs/architecture.md) | 블록도, FPGA 의 신호 분석 방법 |
+| [`docs/fpga-features.md`](docs/fpga-features.md) | FPGA 기능 목록과 상태, 만드는 순서 |
+| [`fpga`](fpga/README.md) | FPGA 핵심 회로, 모의실험, 배치 |
 | [`docs/STATUS.md`](docs/STATUS.md) | 진행 상태, 남은 일 |
 | [`docs/changes.md`](docs/changes.md) | 설계 결정과 이유 |
 | [`docs/pinmap`](docs/pinmap) | MCU, FPGA, SDRAM, 커넥터 핀 배정표 |

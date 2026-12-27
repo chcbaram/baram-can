@@ -3,3 +3,4 @@ __pycache__/
 tools/easyeda/build/
 # EasyEDA 자동 백업
 hardware/*_backup/
+fpga/build/

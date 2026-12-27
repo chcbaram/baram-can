@@ -23,6 +23,7 @@
 - [x] 배선을 사용자가 검토: USB, 확장 IO, 1.1 V 지적을 반영함
 - [x] 실크: 사용자가 손봄. `place.py` 문제 0
 - [x] 생산 파일: `hardware/production/`(거버, BOM 44종 159개, 좌표). 거버를 따로 그려 대조함(끊김 0, 단락 0, 비아 674). 44종 모두 JLCPCB 재고 있음(2026-12-27). 가장 적은 것은 HPM5361ICB1 112개
+- [x] FPGA 기능이 이 보드로 되는지 확인: 실제 핀 76개로 200 MHz 배치(8번 중 5번 만족), 해석 21,381개와 오류 2,939개 모두 맞음, 끼어들기 192/192, 시각 기록과 링크도 넣은 것과 같음(모의실험, `architecture.md` 13절). 회로는 `fpga/`, 기능마다의 상태는 [fpga-features.md](fpga-features.md)
 - [ ] 발주 <- 여기. 조건은 아래
 
 ## 발주할 때
@@ -40,6 +41,7 @@
 - 배치의 기준은 `tools/easyeda/pcb/layout.py`. `python3 pcb/place.py`(문제 0) → `build/pcb_apply.js`.
 - 배선의 기준은 `tools/easyeda/route/plan.py`(손배선, 전원 영역)와 `build/routes.json`. 순서는 `tools/easyeda/README.md`. **사용자가 선을 고친 뒤에는 `adopt.py` 를 먼저 하고 `run.py` 를 다시 돌리지 않는다.**
 - 회로도에서 다시 가져온 뒤에는 `pcb/no3d.js` 를 실행한다(조립하지 않는 CN5, CN7 의 3D 모델을 뗀다).
+- FPGA 회로를 고치면 `python3 fpga/run.py test` 와 `pnr`(둘 다 `틀린 것 0`)을 돌리고 `docs/fpga-features.md` 의 상태를 고친다.
 - 새 부품을 그리면 `setup/geo_text.js` → `python3 style.py merge` (번호와 값 글자의 겹침 검사에 쓴다).
 
 ## 이 보드에서 고친 도구 (킷에는 아직 없다)
@@ -61,6 +63,7 @@
 
 ## 아직 확인하지 않은 것
 
+- FPGA 는 핵심 부분만 모의실험했다. SDRAM 컨트롤러, 링크의 실제 속도, 빠른 구간의 끼어들기는 아직이다(`fpga-features.md`). 처음 켤 때는 CAN 송신을 통과만 시키는 회로부터 올린다
 - 배선은 계산과 DRC 로만 확인했다. SDRAM 신호의 모양과 최대 속도는 첫 보드에서 잰다
 - HPM5361 이 쓰는 전류, 3.3 V 와 1.1 V 의 실제 부하
 - ME6211 이 켜지는 첫 순간의 2.5 V 기울기(데이터시트에 없음). 첫 보드에서 오실로스코프로 3.3 V, 2.5 V, 1.1 V 를 함께 잰다

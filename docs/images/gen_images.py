@@ -7,6 +7,7 @@ block-function.svg  기능 블록도: 측정, 송신, PC 로 보내기, 켜는 �
 fpga-info.svg       FPGA 가 알려 주는 여섯 가지
 fpga-tap.svg        FPGA 가 CAN 선 어디에 붙어 있는가
 fpga-measure.svg    파형을 시각으로 바꾸는 방법
+fpga-frame.svg      메시지의 시작과 비트의 자리를 아는 방법
 fpga-decode.svg     프레임을 읽으면서 여유를 재는 방법과 그 장점
 fpga-inject.svg     원하는 비트에 끼어드는 방법
 fpga-link.svg       FPGA 의 기록을 MCU 가 가져오는 방법과 속도
@@ -290,6 +291,11 @@ def function():
         box(1040, q, 200, wh, t, s if wh == 56 else (s, "값만 바꿔 규칙을 바꾼다"), F)
         wire([(1000, q + wh / 2), (1037, q + wh / 2)], "f")
     wire([(1140, y + 192), (1140, y + 249)], "f", label="ID · 데이터", at=(1150, y + 225), anchor="start")
+    box(40, y + 252, 130, h, "PC 설정", ("통신 속도 · 규칙", "MCU 가 전달"), M)
+    path([(105, y + 338), (105, y + 345), (1256, y + 345), (1256, y + 162)], COL["m"])
+    wire([(1256, y + 162), (1243, y + 162)], "m")
+    wire([(1256, y + 320), (1243, y + 320)], "m")
+    text(610, y + 338, "속도를 알아야 비트를 나누고, 규칙을 알아야 끼어든다", 12, fill="#444")
     text(1300, y + 93, "3번으로", 13, "bold", "middle", F[0])
     text(1300, y + 167, "3번으로", 13, "bold", "middle", F[0])
     text(1300, y + 299, "2 · 3번으로", 13, "bold", "middle", F[0])
@@ -616,6 +622,80 @@ def decode():
                                 ("어느 장치인지 좁힌다", ("여유를 ID 별로 모은다. 한 ID 만 나쁘면 그 장치,", "모두 나쁘면 배선이나 종단 저항을 본다")))):
         box(40 + m * 448, y + 44, 424, 98, t, s, F, size=16)
     save("fpga-decode.svg")
+
+
+def position():
+    W, H = 1400, 1010
+    begin(W, H, "FPGA 가 CAN 메시지의 시작과 비트의 자리를 아는 방법")
+    text(40, 50, "메시지의 시작과 자리를 아는 방법", 26, "bold")
+    text(1360, 48, "모두 FPGA 안에서, 메시지가 지나가는 동안 한다", 14, "normal", "end", "#555")
+    # 1. 시작
+    y = 76
+    lane(W, y, 200, "1. 시작을 찾는다 — 1 이 11번 이어진 뒤 처음 0 이 되는 순간", F)
+    pre, idle, nxt = [0, 1, 1, 0], [1] * 11, [0] + [(0x123 >> (10 - i)) & 1 for i in range(9)]
+    b = pre + idle + nxt
+    dx, X0, yy = 1290 / len(b), 70, y + 62
+    a, c = X0 + len(pre) * dx, X0 + (len(pre) + 11) * dx
+    rect(X0, yy, a - X0, 88, "#eee", "#fff")
+    rect(a, yy, c - a, 88, F[1], "#fff")
+    rect(c, yy, dx, 88, FC["SOF"], "#fff")
+    rect(c + dx, yy, X0 + len(b) * dx - c - dx, 88, FC["ID"], "#fff")
+    for x0, x1, t, col in ((X0, a, "지나가던 메시지", "#666"), (a, c, "버스가 쉰다: 1 이 11번", F[0]), (c, c + dx, "시작", W_[0]), (c + dx, X0 + len(b) * dx, "ID 가 이어진다", D[0])):
+        text((x0 + x1) / 2, yy - 8, t, 13.5, "bold", "middle", col)
+    wave(X0, yy + 12, 42, dx, b, "#222", 2.4)
+    for i in range(11):
+        text(a + (i + .5) * dx, yy + 80, str(i + 1), 13, "bold", "middle", F[0])
+    path([(c, yy + 4), (c, yy + 92)], W_[0], 2.4)
+    text(40, y + 184, "처음 켰을 때와 오류 뒤에도 이렇게 다시 찾는다. 그래서 메시지 중간부터 듣기 시작해도 다음 메시지부터 바로 읽는다.", 13.5, fill="#444")
+    # 2. 비트
+    y = 292
+    lane(W, y, 146, "2. 비트로 나누어 센다", F)
+    for m, (t, u) in enumerate((("1→0 마다 다시 맞춘다", ("장치마다 시계가 조금 달라도", "어긋남이 쌓이지 않는다")), ("비트의 정해진 자리에서 읽는다", ("500 kbps 는 400칸 중 320칸째", "속도와 위치는 PC 에서 설정한다")), ("끼워 넣은 비트는 세지 않는다", ("같은 값이 5번 이어지면 다음은 끼운 비트", "자리에서는 빼고 시간은 그대로 잰다")))):
+        box(40 + m * 448, y + 42, 424, 86, t, u, F, size=15)
+    # 3. 형식
+    y = 454
+    lane(W, y, 350, "3. 몇 번째 비트인지로 뜻을 안다 — 붉은 비트에서 형식이 갈라진다", F)
+    one, S0, A0, E0 = 48, ("시작", "0", 48, "SOF"), ("구분 · ACK", "3비트", 84, "ACK"), ("끝", "7비트", 56, "EOF")
+    q = lambda n, p, k=0: (n, p, one, "!" if k else "RTR")
+    rows = [("일반 CAN", "11비트 ID", [S0, ("ID", "1~11", 100, "ID"), q("RTR", "12"), q("IDE 0", "13", 1), q("FDF 0", "14", 1), ("길이", "15~18", 64, "DLC"), ("데이터", "19 ~ (0~8 바이트)", 236, "데이터"), ("CRC", "15비트", 118, "CRC"), A0, E0]),
+            ("일반 CAN", "29비트 ID", [S0, ("ID 앞", "1~11", 100, "ID"), q("SRR", "12"), q("IDE 1", "13", 1), ("ID 뒤", "14~31", 112, "ID"), q("RTR", "32"), q("FDF 0", "33", 1), q("r0", "34"), ("길이", "35~38", 64, "DLC"), ("데이터", "39 ~ (0~8 바이트)", 176, "데이터"), ("CRC", "15비트", 118, "CRC"), A0, E0]),
+            ("CAN-FD", "11비트 ID", [S0, ("ID", "1~11", 100, "ID"), q("RRS", "12"), q("IDE 0", "13", 1), q("FDF 1", "14", 1), q("res", "15"), q("BRS", "16", 1), q("ESI", "17"), ("길이", "18~21", 64, "DLC"), ("데이터", "22 ~ (0~64 바이트)", 210, "데이터"), ("CRC", "21 · 25비트", 118, "CRC"), A0, E0]),
+            ("CAN-FD", "29비트 ID", [S0, ("ID 앞", "1~11", 100, "ID"), q("SRR", "12"), q("IDE 1", "13", 1), ("ID 뒤", "14~31", 112, "ID"), q("RRS", "32"), q("FDF 1", "33", 1), q("res", "34"), q("BRS", "35", 1), q("ESI", "36"), ("길이", "37~40", 64, "DLC"), ("데이터", "41 ~ (0~64)", 130, "데이터"), ("CRC", "21 · 25비트", 118, "CRC"), A0, E0])]
+    for m, (t, u, fs) in enumerate(rows):
+        yy, x = y + 48 + m * 68, 150
+        text(40, yy + 19, t, 14, "bold")
+        text(40, yy + 37, u, 12.5, fill="#555")
+        x0 = x
+        for n, p, w, k in fs:
+            rect(x, yy, w, 44, "#fdeaea" if k == "!" else FC[k], "#fff", 0, 1.8)
+            text(x + w / 2, yy + 19, n, 12.5, "bold", "middle", W_[0] if k == "!" else "#222", inside=(x - 3, x + w + 3))
+            text(x + w / 2, yy + 36, p, 11, "normal", "middle", "#555", inside=(x - 3, x + w + 3))
+            if n == "ESI":
+                fast = x
+            if n == "CRC" and t == "CAN-FD":
+                path([(fast - 10, yy + 50), (x + w, yy + 50)], K[0], 3)
+            x += w
+        for n, p, w, k in fs:   # 붉은 테두리는 옆 칸에 가리지 않게 나중에
+            if k == "!":
+                rect(x0 + 1, yy, w - 2, 44, "none", W_[0], 3, 1.8)
+            x0 += w
+    text(40, y + 334, "숫자는 시작을 0 으로 센 자리(끼운 비트는 뺌). 노란 줄은 BRS 가 1 일 때 빠른 속도로 바뀌는 구간이다. 데이터의 길이는 “길이” 4비트에서 안다.", 13, fill="#444")
+    # 4. 확인
+    y = 820
+    lane(W, y, 172, "4. 맞게 읽었는지 확인하고, 틀리면 1번으로 돌아간다", F)
+    st = [("쉬는 동안 기다림", "1 이 11번", G), ("자리를 세며 읽음", "ID → 길이 → 데이터", F), ("CRC 확인", "맞으면 자리도 맞은 것", F), ("프레임으로 기록", "ID · 데이터 · 여유", F)]
+    for i, (t, u, c) in enumerate(st):
+        x = 40 + i * 348
+        box(x, y + 44, 276, 62, t, u, c)
+        if i:
+            wire([(x - 70, y + 75), (x - 3, y + 75)], "f")
+    for x in (526, 874):
+        path([(x, y + 108), (x, y + 136)], COL["w"])
+    path([(874, y + 136), (178, y + 136)], COL["w"])
+    wire([(178, y + 136), (178, y + 109)], "w")
+    text(700, y + 156, "같은 값이 6번 이어지거나 CRC 가 틀리면 오류로 적는다", 13, "bold", "middle", W_[0])
+    text(488, y + 38, "ID 를 읽은 순간 규칙 엔진에 알린다", 12.5, "normal", "start", "#444")
+    save("fpga-frame.svg")
 
 
 def broken():
@@ -988,5 +1068,5 @@ def studio():
 
 
 if __name__ == "__main__":
-    for f in (board, function, tap, measure, decode, info, inject, link, studio):
+    for f in (board, function, tap, measure, position, decode, info, inject, link, studio):
         f()
